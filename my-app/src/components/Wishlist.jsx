@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import Header from "./Header.jsx";
 import Footer from "./Footer.jsx";
 import usePerfumes from "../hooks/usePerfumes";
-import useGiftSets from "../hooks/useGiftSets";
+import useGiftSets from "../hooks/useGiftsets";
 
 function Wishlist({ favorites, onToggle }) {
   const {

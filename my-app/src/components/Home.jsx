@@ -1,11 +1,6 @@
-
-import { useEffect, useState } from "react";
-import Header from "./Header";
-import Footer from "./Footer";
 import { Link } from "react-router-dom";
-
-const MOCK_URL =
-  "https://6b130c62fcefbeb981f3b9f5.mockapi.io/api/v1/perfumes";
+import { useState, useEffect, useRef } from "react";
+import { productKey } from "../products.js";
 
 // HERO SECTION
 function Hero() {
@@ -48,10 +43,48 @@ function Hero() {
   );
 }
 
-// PERFUME CARD
-function PerfumeCard({ perfume }) {
+
+function PerfumeCard({ perfume, wishlistItems = [], onToggleWishlist, onAddToCart }) {
+  const [toastMessage, setToastMessage] = useState("");
+  const [showNotification, setShowNotification] = useState(false);
+  const toastTimer = useRef(null);
+
+  useEffect(() => {
+    return () => clearTimeout(toastTimer.current);
+  }, []);
+
+  function showToast(message) {
+    setToastMessage(message);
+    setShowNotification(true);
+
+    clearTimeout(toastTimer.current);
+
+    toastTimer.current = setTimeout(() => {
+      setShowNotification(false);
+    }, 2500);
+  }
+
+  function addToCart() {
+    onAddToCart({ ...perfume, quantity: 1 });
+    showToast(perfume.name + " added to your cart!");
+  }
+
+  function toggleWishlist() {
+    const exists = wishlistItems.some(
+      item => productKey(item) === productKey(perfume)
+    );
+
+    onToggleWishlist(perfume);
+
+    showToast(
+      exists
+        ? perfume.name + " removed from wishlist"
+        : perfume.name + " added to your wishlist!"
+    );
+  }
+
   return (
-    <article className="flex h-[200px] sm:h-[238px] overflow-hidden rounded-lg bg-[#F1D3C4]/70">
+    <article className="relative flex h-[200px] sm:h-[238px] overflow-hidden rounded-lg bg-[#F1D3C4]/70">
 
       <img
         src={perfume.image}
@@ -62,9 +95,7 @@ function PerfumeCard({ perfume }) {
       <div className="flex flex-1 flex-col justify-between py-4 sm:py-7 pr-3 sm:pr-8 pl-2">
 
         <div>
-          <h3 className="text-lg sm:text-xl">
-            {perfume.name}
-          </h3>
+          <h3 className="text-lg sm:text-xl">{perfume.name}</h3>
 
           <p className="mt-2 sm:mt-3 max-w-[150px] text-xs sm:text-sm leading-snug">
             {perfume.description}
@@ -73,18 +104,28 @@ function PerfumeCard({ perfume }) {
 
         <div>
           <span className="block text-lg sm:text-xl">
-            ${perfume.price}
+            ₪{perfume.price}
           </span>
 
           <div className="mt-2 sm:mt-3 flex justify-end gap-3">
 
             <button
-              aria-label="Add to wishlist"
+              aria-label="Toggle wishlist"
+              aria-pressed={wishlistItems.some(
+                item => productKey(item) === productKey(perfume)
+              )}
+              onClick={toggleWishlist}
               className="transition-opacity hover:opacity-70"
             >
               <svg
                 className="h-6 w-6"
-                fill="none"
+                fill={
+                  wishlistItems.some(
+                    item => productKey(item) === productKey(perfume)
+                  )
+                    ? "currentColor"
+                    : "none"
+                }
                 stroke="currentColor"
                 strokeWidth="1.5"
                 viewBox="0 0 24 24"
@@ -99,6 +140,7 @@ function PerfumeCard({ perfume }) {
 
             <button
               aria-label="Add to cart"
+              onClick={addToCart}
               className="transition-opacity hover:opacity-70"
             >
               <svg
@@ -119,51 +161,38 @@ function PerfumeCard({ perfume }) {
           </div>
         </div>
       </div>
+
+      {/* Notification */}
+      <div
+        className={`fixed bottom-6 right-6 z-[100] bg-[#331116]
+        text-[#fcf6ee] px-6 py-4 shadow-2xl flex items-center gap-4
+        transition-all duration-500 pointer-events-none
+        ${showNotification
+          ? "translate-y-0 opacity-100"
+          : "translate-y-24 opacity-0"}`}
+      >
+        <div className="w-10 h-10 rounded-full border border-[#c7a995]
+        flex items-center justify-center text-[#f2e5c5] text-xl">
+          ✓
+        </div>
+
+        <div>
+          <p className="text-sm tracking-widest text-[#f2e5c5]">
+            AURA
+          </p>
+
+          <p className="text-sm mt-1">{toastMessage}</p>
+        </div>
+      </div>
+
     </article>
   );
 }
 
 // BEST SELLERS SECTION
-function BestSellers() {
-  const [perfumes, setPerfumes] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(false);
-
-  useEffect(() => {
-    async function loadBestSellers() {
-      try {
-        const response = await fetch(MOCK_URL);
-
-        if (!response.ok) {
-          throw new Error("Could not load perfumes");
-        }
-
-        const data = await response.json();
-
-        const names = ["Bleu de Chanel", "Yara"];
-
-        const items = names
-          .map(function (name) {
-            return data.find(function (perfume) {
-              return perfume.name === name;
-            });
-          })
-          .filter(Boolean);
-
-        setPerfumes(items);
-
-      } catch (error) {
-        console.log(error);
-        setError(true);
-
-      } finally {
-        setLoading(false);
-      }
-    }
-
-    loadBestSellers();
-  }, []);
-
+function BestSellers({ perfumes: allPerfumes, loading, error, wishlistItems, onToggleWishlist, onAddToCart }) {
+  const selected = allPerfumes.filter(p => ["Bleu de Chanel", "Yara"].includes(p.name));
+  const perfumes = selected.length ? selected : allPerfumes.slice(0, 2);
   return (
     <section
       id="best-sellers"
@@ -214,6 +243,9 @@ function BestSellers() {
             <PerfumeCard
               key={perfume.id}
               perfume={perfume}
+              wishlistItems={wishlistItems}
+              onToggleWishlist={onToggleWishlist}
+              onAddToCart={onAddToCart}
             />
           );
         })}
@@ -251,12 +283,12 @@ function GiftSets() {
           The perfect gift for every occasion.
         </p>
 
-        <a
-          href="/giftsets"
+        <Link
+          to="/gift-sets"
           className="mt-5 inline-flex w-fit items-center gap-2 border border-[#fcf6ee]/80 px-5 sm:px-6 py-2.5 text-xs sm:text-sm transition-colors hover:bg-[#fcf6ee] hover:text-[#3B0D12]"
         >
           Explore More →
-        </a>
+        </Link>
 
       </div>
     </section>
@@ -294,32 +326,29 @@ function FindYourScent() {
           Take our scent quiz and discover your perfect match.
         </p>
 
-        <a
-          href="/quiz"
+        <Link
+          to="/find-your-scent"
           className="mt-4 inline-flex w-fit items-center gap-2 bg-[#4a0f16] px-5 sm:px-6 py-2.5 text-xs sm:text-sm text-[#fcf6ee] transition-colors hover:bg-[#340a10]"
         >
           Take The Quiz →
-        </a>
+        </Link>
 
       </div>
     </section>
   );
 }
-
 // HOME PAGE
-function Home() {
+function Home(props) {
   return (
     <>
-      <Header />
 
       <main className="font-['Cormorant_Garamond'] text-[#3B0D12]">
         <Hero />
-        <BestSellers />
+        <BestSellers {...props} />
         <GiftSets />
         <FindYourScent />
       </main>
 
-      <Footer />
     </>
   );
 }

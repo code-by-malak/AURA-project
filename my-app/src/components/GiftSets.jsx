@@ -1,57 +1,19 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useRef } from "react";
 import Header from "./Header";
 import Footer from "./Footer";
-import useGiftset from "../hooks/useGiftset.js";
+import useGiftset from "../hooks/useGiftsets.js";
 
 function GiftSets() {
 
     const { gifts, loading, error } = useGiftset();
-    const [cartCount, setCartCount] = useState(() => {
-        const cart = JSON.parse(localStorage.getItem("auraCart")) || [];
-        return cart.reduce((total, item) => total + item.quantity, 0);
-    });
 
     const [toastMessage, setToastMessage] = useState("");
     const [showNotification, setShowNotification] = useState(false);
 
     const toastTimer = useRef(null);
 
-    // Load Gifts
-    useEffect(() => {
-
-        async function loadGifts() {
-
-            try {
-
-                const response = await fetch("https://6b1133701d9340df4e96925f.mockapi.io/giftSet");
-
-                if (!response.ok) {
-                    throw new Error("Request failed");
-                }
-
-                const data = await response.json();
-
-                setGifts(data.slice(0, 4));
-
-            } catch (error) {
-
-                setError(true);
-
-            } finally {
-
-                setLoading(false);
-
-            }
-
-        }
-
-        loadGifts();
-
-    }, []);
-
     // Show Notification
     function showToast(message) {
-
         setToastMessage(message);
         setShowNotification(true);
 
@@ -60,84 +22,58 @@ function GiftSets() {
         toastTimer.current = setTimeout(() => {
             setShowNotification(false);
         }, 2500);
-
     }
 
     // Get Cart
     function getCart() {
-
         return JSON.parse(localStorage.getItem("auraCart")) || [];
-
     }
 
     // Add To Cart
     function addToCart(id) {
-
         const gift = gifts.find(item => item.id === id);
-
         if (!gift) return;
 
-        let cart = getCart();
-
+        const cart = getCart();
         const existing = cart.find(item => item.id === id);
 
         if (existing) {
-
             existing.quantity++;
-
         } else {
-
             cart.push({
                 id: gift.id,
-                type : "gift",
+                type: "gift",
                 name: gift.name,
                 price: Number(gift.price),
                 image: gift.avatar,
                 description: gift.description,
                 quantity: 1
             });
-
         }
 
         localStorage.setItem("auraCart", JSON.stringify(cart));
-
-        const count = cart.reduce(
-            (total, item) => total + item.quantity, 0
-        );
-
-        setCartCount(count);
+        window.dispatchEvent(new Event("cartUpdated"));
 
         showToast(gift.name + " added to your cart");
-
     }
 
     // Add To Wishlist
     function addToWishlist(id) {
-
         const gift = gifts.find(item => item.id === id);
-
         if (!gift) return;
 
-        let wishlist = JSON.parse(localStorage.getItem("auraWishlist")) || [];
+        const wishlist = JSON.parse(localStorage.getItem("auraWishlist")) || [];
 
         if (!wishlist.some(item => item.id === id)) {
-
             wishlist.push(gift);
-
             localStorage.setItem("auraWishlist", JSON.stringify(wishlist));
-
             showToast("Added to your wishlist!");
-
         } else {
-
             showToast("Already in your wishlist!");
-
         }
-
     }
 
     return (
-
         <div className="bg-[#fcf6ee] text-[#331116] font-['Playfair_Display']">
 
             <Header />
@@ -146,19 +82,15 @@ function GiftSets() {
             <section className="max-w-7xl mx-auto px-6 py-20">
 
                 <div className="text-center mb-14">
-
                     <p className="uppercase tracking-[4px] text-xs text-[#9A6B53]">
                         A Gift To Remember
                     </p>
-
                     <h2 className="text-4xl mt-4">
                         Our Gift Collections
                     </h2>
-
                     <p className="text-[#806B60] mt-4">
                         Beautifully curated collections for every occasion.
                     </p>
-
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-9">
@@ -182,7 +114,6 @@ function GiftSets() {
                     )}
 
                     {gifts.map(gift => (
-
                         <div
                             key={gift.id}
                             className="group bg-[#F1E8D9] border border-[#DED6CA]
@@ -191,19 +122,16 @@ function GiftSets() {
                         >
 
                             <div className="relative overflow-hidden bg-[#F8E5D7]">
-
                                 <img
                                     src={gift.avatar}
                                     alt={gift.name}
                                     className="w-full h-80 object-cover
                                     group-hover:scale-105 transition duration-700"
                                 />
-
                                 <span className="absolute top-4 left-4 bg-[#331116]
                                 text-[#f2e5c5] text-xs tracking-widest px-4 py-2">
                                     AURA GIFT
                                 </span>
-
                             </div>
 
                             <div className="p-6">
@@ -244,17 +172,12 @@ function GiftSets() {
                                         </button>
 
                                     </div>
-
                                 </div>
-
                             </div>
-
                         </div>
-
                     ))}
 
                 </div>
-
             </section>
 
             <Footer />
@@ -275,23 +198,18 @@ function GiftSets() {
                 </div>
 
                 <div>
-
                     <p className="text-sm tracking-widest text-[#f2e5c5]">
                         AURA
                     </p>
-
                     <p className="text-sm mt-1">
                         {toastMessage}
                     </p>
-
                 </div>
 
             </div>
 
         </div>
-
     );
-
 }
 
 export default GiftSets;
