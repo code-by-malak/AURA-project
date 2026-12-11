@@ -3,9 +3,6 @@ import Header from "./Header.jsx";
 import Footer from "./Footer.jsx";
 import useCounter from "../hooks/useCounter.js";
 import { Link } from "react-router-dom";
-const MOCK_URL =
-  "https://6b130c62fcefbeb981f3b9f5.mockapi.io/api/v1/perfumes";
-
 // QUESTIONS
 const questions = [
   {
@@ -74,7 +71,7 @@ async function showResult() {
   setError(false);
 
   try {
-    const response = await fetch(MOCK_URL);
+    const response = await fetch("https://6b130c62fcefbeb981f3b9f5.mockapi.io/api/v1/perfumes");
 
     if (!response.ok) {
       throw new Error("Failed to load perfumes");
