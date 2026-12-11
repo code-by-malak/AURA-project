@@ -1,17 +1,22 @@
 import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import Header from "./Header.jsx";
-import Footer from "./Footer.jsx";
-import usePerfumes from "../hooks/usePerfumes";
+import useCounter from "../hooks/useCounter.js";
+import { productKey, volumeOf } from "../products.js";
 
-function PerfumeDetails({ wishlist, toggleWishlist }) {
-  const { perfumes, loading, error } = usePerfumes();
+function PerfumeDetails({
+  perfumes = [],
+  loading,
+  error,
+  wishlistItems = [],
+  onToggleWishlist,
+  onAddToCart,
+}) {
   const { id } = useParams();
 
   if (loading) return <p>Loading...</p>;
   if (error) return <p>{error}</p>;
 
-  const perfume = perfumes.find((item) => Number(item.id) === Number(id));
+  const perfume = perfumes.find((item) => String(item.id) === String(id));
 
   if (!perfume) {
     return (
@@ -30,23 +35,34 @@ function PerfumeDetails({ wishlist, toggleWishlist }) {
       key={perfume.id}
       perfumes={perfumes}
       perfume={perfume}
-      wishlist={wishlist}
-      toggleWishlist={toggleWishlist}
+      wishlist={wishlistItems}
+      toggleWishlist={onToggleWishlist}
+      onAddToCart={onAddToCart}
     />
   );
 }
 
-function PerfumeInformation({ perfumes, perfume, wishlist, toggleWishlist }) {
+function PerfumeInformation({
+  perfumes,
+  perfume,
+  wishlist,
+  toggleWishlist,
+  onAddToCart,
+}) {
   const details = perfume;
 
-  const [quantity, setQuantity] = useState(1);
+  const { count: quantity, increment, decrement } = useCounter(1, 1);
   const [selectedSize, setSelectedSize] = useState("large");
   const [addedToCart, setAddedToCart] = useState(false);
 
-  const isFavorite = wishlist.includes(perfume.id);
+  const isFavorite = wishlist.some(
+    (item) => productKey(item) === productKey(perfume),
+  );
 
   const selectedPrice =
-    selectedSize === "small" ? details.smallPrice : perfume.price;
+    selectedSize === "small"
+      ? Number(details.smallPrice ?? perfume.price)
+      : perfume.price;
 
   const totalPrice = selectedPrice * quantity;
 
@@ -59,13 +75,13 @@ function PerfumeInformation({ perfumes, perfume, wishlist, toggleWishlist }) {
   };
 
   function increaseQuantity() {
-    setQuantity(quantity + 1);
+    increment();
     setAddedToCart(false);
   }
 
   function decreaseQuantity() {
     if (quantity > 1) {
-      setQuantity(quantity - 1);
+      decrement();
       setAddedToCart(false);
     }
   }
@@ -76,43 +92,15 @@ function PerfumeInformation({ perfumes, perfume, wishlist, toggleWishlist }) {
   }
 
   function addToCart() {
-    let cart;
-
-    try {
-      cart = JSON.parse(localStorage.getItem("auraCart"));
-    } catch {
-      cart = [];
-    }
-
-    if (!Array.isArray(cart)) {
-      cart = [];
-    }
-
     const volume =
-      selectedSize === "small"
-        ? details.smallSize
-        : perfume.size.split("·")[1].trim();
-
-    const existingItem = cart.find(
-      (item) => item.id === perfume.id && item.size === volume,
-    );
-
-    if (existingItem) {
-      existingItem.quantity += quantity;
-    } else {
-      cart.push({
-        id: perfume.id,
-        name: perfume.name,
-        brand: perfume.brand,
-        image: perfume.image,
-        size: volume,
-        price: selectedPrice,
-        quantity: quantity,
-      });
-    }
-
-    localStorage.setItem("auraCart", JSON.stringify(cart));
-
+      selectedSize === "small" ? details.smallSize : volumeOf(perfume);
+    onAddToCart({
+      ...perfume,
+      size: volume,
+      volume,
+      price: selectedPrice,
+      quantity,
+    });
     setAddedToCart(true);
   }
 
@@ -140,7 +128,7 @@ function PerfumeInformation({ perfumes, perfume, wishlist, toggleWishlist }) {
               key={item.id}
               to={`/perfumes/${item.id}`}
               className={
-                Number(item.id) === Number(perfume.id)
+                String(item.id) === String(perfume.id)
                   ? "bg-[#45202D] text-[#D4AE65] rounded-full px-5 py-2 text-xs font-semibold"
                   : "bg-[#F3E3CE] rounded-full px-5 py-2 text-xs font-semibold hover:bg-[#45202D] hover:text-[#D4AE65]"
               }
@@ -204,7 +192,7 @@ function PerfumeInformation({ perfumes, perfume, wishlist, toggleWishlist }) {
             <button
               type="button"
               aria-pressed={isFavorite}
-              onClick={() => toggleWishlist(perfume.id)}
+              onClick={() => toggleWishlist(perfume)}
               className={
                 isFavorite
                   ? "bg-[#45202D] text-[#D4AE65] border border-[#45202D] rounded-full px-4 py-2 text-xs font-semibold cursor-pointer"
@@ -318,6 +306,7 @@ function PerfumeInformation({ perfumes, perfume, wishlist, toggleWishlist }) {
               <button
                 type="button"
                 aria-pressed={selectedSize === "small"}
+                disabled={!details.smallSize || details.smallPrice == null}
                 onClick={() => changeSize("small")}
                 className={
                   selectedSize === "small"
@@ -354,7 +343,7 @@ function PerfumeInformation({ perfumes, perfume, wishlist, toggleWishlist }) {
               >
                 <div className="flex justify-between items-center mb-2">
                   <span className="font-serif text-xl font-bold">
-                    {perfume.size.split("·")[1].trim()}
+                    {volumeOf(perfume)}
                   </span>
 
                   <span className="text-[10px] font-semibold tracking-wider text-[#B99A60]">
