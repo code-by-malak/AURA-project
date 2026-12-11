@@ -1,6 +1,11 @@
 import { useState, useEffect } from "react";
-import { Routes, Route, useNavigate, Navigate } from "react-router-dom";
+import { Routes, Route, useNavigate, Navigate, useLocation, Link } from "react-router-dom";
 import { usePageTitle } from "./hooks/usePageTitle.js";
+import usePerfumes from "./hooks/usePerfumes.js";
+import useGiftset from "./hooks/useGiftset.js";
+import { productKey, cartKey, normalizeProduct, readItems, saveItems } from "./products.js";
+import Header from "./components/Header.jsx";
+import Footer from "./components/Footer.jsx";
 import Home from "./components/Home.jsx";
 import Perfumes from "./components/Perfumes.jsx";
 import PerfumeDetails from "./components/PerfumeDetails.jsx";
@@ -13,205 +18,53 @@ import Contact from "./components/Contact.jsx";
 
 function App() {
   usePageTitle();
-  const [perfumes, setPerfumes] = useState([]);
-  const [cartItems, setCartItems] = useState([]);
-  const [wishlistItems, setWishlistItems] = useState([]);
-  const [selectedPerfume, setSelectedPerfume] = useState(null);
-  const [loading, setLoading] = useState(true);
-
+  const { perfumes, loading, error } = usePerfumes();
+  const { gifts, loading: giftsLoading, error: giftsError } = useGiftset();
+  const [cartItems, setCartItems] = useState(() => readItems("aura-cart-v2"));
+  const [wishlistItems, setWishlistItems] = useState(() => readItems("aura-wishlist-v2"));
   const navigate = useNavigate();
-
-  function handleNavigate(page) {
-    const paths = {
-      home: "/home",
-      perfumes: "/perfumes",
-      "perfume-details": `/perfumes/${selectedPerfume?.id || 1}`,
-      "gift-sets": "/gift-sets",
-      "find-your-scent": "/find-your-scent",
-      wishlist: "/wishlist",
-      cart: "/cart",
-      checkout: "/checkout",
-      contact: "/contact",
-    };
-    navigate(paths[page] || "/home");
-  }
-
-  useEffect(() => {
-    fetch("https://6b130c62fcefbeb981f3b9f5.mockapi.io/api/v1/perfumes")
-      .then((res) => res.json())
-      .then((data) => {
-        const formattedItems = data.map((item) => ({
-          ...item,
-          id: item.id,
-          name: item.name || item.title || "AURA Perfume",
-          volume: item.volume || item.size || "100ml",
-          price: Number(item.price) || 150,
-          quantity: 1,
-          image:
-            item.image ||
-            item.avatar ||
-            "https://images.unsplash.com/photo-1594035910387-fea47794261f?w=300&q=80",
-        }));
-
-        setPerfumes(formattedItems);
-        if (formattedItems.length > 0) {
-          setSelectedPerfume(formattedItems[0]);
-        }
-        setLoading(false);
-      })
-      .catch((error) => {
-        console.error("Error fetching perfumes:", error);
-        setLoading(false);
-      });
-  }, []);
+  const { pathname } = useLocation();
+  useEffect(() => { saveItems("aura-cart-v2", cartItems); }, [cartItems]);
+  useEffect(() => { saveItems("aura-wishlist-v2", wishlistItems); }, [wishlistItems]);
+  useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
 
   function handleAddToCart(product) {
-    setCartItems((prevItems) => {
-      const exists = prevItems.find((item) => item.id === product.id);
-      if (exists) {
-        return prevItems.map((item) =>
-          item.id === product.id
-            ? { ...item, quantity: item.quantity + 1 }
-            : item,
-        );
-      }
-      return [...prevItems, { ...product, quantity: 1 }];
-    });
+    const normalized = normalizeProduct(product);
+    const quantity = Math.max(1, Math.floor(Number(product.quantity) || 1));
+    const key = cartKey(normalized);
+    setCartItems(prev => prev.some(item => cartKey(item) === key)
+      ? prev.map(item => cartKey(item) === key ? { ...item, quantity: item.quantity + quantity } : item)
+      : [...prev, { ...normalized, quantity }]);
   }
-
   function handleToggleWishlist(product) {
-    setWishlistItems((prev) => {
-      const exists = prev.find((item) => item.id === product.id);
-      if (exists) {
-        return prev.filter((item) => item.id !== product.id);
-      }
-      return [...prev, product];
-    });
+    const normalized = normalizeProduct(product);
+    const key = productKey(normalized);
+    setWishlistItems(prev => prev.some(item => productKey(item) === key)
+      ? prev.filter(item => productKey(item) !== key) : [...prev, normalized]);
   }
-
-  function handleSelectPerfume(perfume) {
-    setSelectedPerfume(perfume);
-    navigate(`/perfumes/${perfume.id}`);
-  }
-
+  function handleSelectPerfume(perfume) { navigate(`/perfumes/${perfume.id}`); }
+  const shared = { perfumes, loading, error, wishlistItems, onToggleWishlist: handleToggleWishlist, onAddToCart: handleAddToCart, onSelectPerfume: handleSelectPerfume };
   return (
-    <Routes>
-      <Route path="/" element={<Navigate to="/home" replace />} />
-
-      <Route
-        path="/home"
-        element={
-          <Home
-            perfumes={perfumes}
-            loading={loading}
-            onNavigate={handleNavigate}
-            onSelectPerfume={handleSelectPerfume}
-            onAddToCart={handleAddToCart}
-            wishlistItems={wishlistItems}
-            onToggleWishlist={handleToggleWishlist}
-          />
-        }
-      />
-
-      <Route
-        path="/perfumes"
-        element={
-          <Perfumes
-            perfumes={perfumes}
-            loading={loading}
-            onNavigate={handleNavigate}
-            onSelectPerfume={handleSelectPerfume}
-            onAddToCart={handleAddToCart}
-            wishlistItems={wishlistItems}
-            onToggleWishlist={handleToggleWishlist}
-          />
-        }
-      />
-
-      <Route
-        path="/perfumes/:id"
-        element={
-          <PerfumeDetails
-            perfume={selectedPerfume}
-            perfumes={perfumes}
-            onNavigate={handleNavigate}
-            onSelectPerfume={handleSelectPerfume}
-            onAddToCart={handleAddToCart}
-            wishlistItems={wishlistItems}
-            onToggleWishlist={handleToggleWishlist}
-          />
-        }
-      />
-
-      <Route
-        path="/gift-sets"
-        element={
-          <GiftSets
-            perfumes={perfumes}
-            onNavigate={handleNavigate}
-            onAddToCart={handleAddToCart}
-            wishlistItems={wishlistItems}
-            onToggleWishlist={handleToggleWishlist}
-          />
-        }
-      />
-
-      <Route
-        path="/find-your-scent"
-        element={
-          <FindYourScent
-            perfumes={perfumes}
-            onNavigate={handleNavigate}
-            onSelectPerfume={handleSelectPerfume}
-            onAddToCart={handleAddToCart}
-          />
-        }
-      />
-
-      <Route
-        path="/wishlist"
-        element={
-          <Wishlist
-            wishlistItems={wishlistItems}
-            setWishlistItems={setWishlistItems}
-            onToggleWishlist={handleToggleWishlist}
-            onAddToCart={handleAddToCart}
-            onSelectPerfume={handleSelectPerfume}
-            onNavigate={handleNavigate}
-          />
-        }
-      />
-
-      <Route
-        path="/cart"
-        element={
-          <Cart
-            cartItems={cartItems}
-            setCartItems={setCartItems}
-            loading={loading}
-            onProceedToCheckout={() => navigate("/checkout")}
-            onNavigate={handleNavigate}
-          />
-        }
-      />
-
-      <Route
-        path="/checkout"
-        element={
-          <Checkout
-            cartItems={cartItems}
-            onBackToCart={() => navigate("/cart")}
-            onNavigate={handleNavigate}
-          />
-        }
-      />
-
-      <Route
-        path="/contact"
-        element={<Contact onNavigate={handleNavigate} />}
-      />
-    </Routes>
+    <div className="min-h-screen flex flex-col bg-[#fcf6ee]">
+      <Header key={pathname} />
+      <div className="flex-1">
+        <Routes>
+          <Route path="/" element={<Navigate to="/home" replace />} />
+          <Route path="/home" element={<Home {...shared} />} />
+          <Route path="/perfumes" element={<Perfumes {...shared} />} />
+          <Route path="/perfumes/:id" element={<PerfumeDetails {...shared} />} />
+          <Route path="/perfume-details" element={<Navigate to="/perfumes" replace />} />
+          <Route path="/gift-sets" element={<GiftSets {...shared} gifts={gifts} loading={giftsLoading} error={giftsError} />} />
+          <Route path="/find-your-scent" element={<FindYourScent {...shared} />} />
+          <Route path="/wishlist" element={<Wishlist {...shared} />} />
+          <Route path="/cart" element={<Cart cartItems={cartItems} setCartItems={setCartItems} onProceedToCheckout={() => navigate("/checkout")} />} />
+          <Route path="/checkout" element={<Checkout cartItems={cartItems} onOrderPlaced={() => setCartItems([])} onBackToCart={() => navigate("/cart")} />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="*" element={<main className="text-center py-20"><h1>Page not found</h1><Link to="/home">Back to home</Link></main>} />
+        </Routes>
+      </div>
+      <Footer />
+    </div>
   );
 }
-
 export default App;
