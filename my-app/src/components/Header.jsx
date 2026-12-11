@@ -1,11 +1,20 @@
 function Header({ brandName = "AURA", onNavigate }) {
+  // دالة مساعدة لتسهيل التنقل ومنع تحديث الصفحة الافتراضي
+  function handleNav(e, pageName) {
+    e.preventDefault();
+    if (onNavigate) {
+      onNavigate(pageName);
+    }
+  }
+
   return (
     <header className="bg-[#F8E5D7] border-b border-[#DED6CA]">
       <nav className="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
         {/* اللوجو */}
         <a
           href="#home"
-          className="font-['Playfair_Display'] text-3xl font-serif tracking-[0.2em] font-bold text-[#3B0D12]"
+          onClick={(e) => handleNav(e, "home")}
+          className="font-['Playfair_Display'] text-3xl font-serif tracking-[0.2em] font-bold text-[#3B0D12] cursor-pointer"
         >
           {brandName}
         </a>
@@ -13,35 +22,48 @@ function Header({ brandName = "AURA", onNavigate }) {
         {/* القائمة الرئيسية */}
         <ul className="hidden md:flex items-center gap-8 text-sm font-medium text-[#3B0D12]">
           <li>
-            <a href="#home" className="hover:text-[#9B7955] transition">
+            <a
+              href="#home"
+              onClick={(e) => handleNav(e, "home")}
+              className="hover:text-[#9B7955] transition cursor-pointer"
+            >
               Home
             </a>
           </li>
           <li>
-            <a href="#perfumes" className="hover:text-[#9B7955] transition">
+            <a
+              href="#perfumes"
+              onClick={(e) => handleNav(e, "perfumes")}
+              className="hover:text-[#9B7955] transition cursor-pointer"
+            >
               Perfumes
             </a>
           </li>
           <li>
-            <a href="#gift-sets" className="hover:text-[#9B7955] transition">
+            <a
+              href="#gift-sets"
+              onClick={(e) => handleNav(e, "gift-sets")}
+              className="hover:text-[#9B7955] transition cursor-pointer"
+            >
               Gifts Sets
             </a>
           </li>
           <li>
-            <a href="#scent-quiz" className="hover:text-[#9B7955] transition">
+            <a
+              href="#find-your-scent"
+              onClick={(e) => handleNav(e, "find-your-scent")}
+              className="hover:text-[#9B7955] transition cursor-pointer"
+            >
               Find Your Scent
             </a>
           </li>
           <li>
             <a
-             href="#contact"
-             onClick={(e) => {
-               e.preventDefault();
-               onNavigate("contact");
-              }}
-            className="hover:text-[#B89549] transition cursor-pointer"
+              href="#contact"
+              onClick={(e) => handleNav(e, "contact")}
+              className="hover:text-[#B89549] transition cursor-pointer"
             >
-             Contact Us
+              Contact Us
             </a>
           </li>
         </ul>
@@ -50,20 +72,18 @@ function Header({ brandName = "AURA", onNavigate }) {
         <div className="flex items-center gap-4">
           <a
             href="#wishlist"
-            className="text-3xl text-[#3B0D12] hover:text-[#9B7955] transition"
+            onClick={(e) => handleNav(e, "wishlist")}
+            className="text-3xl text-[#3B0D12] hover:text-[#9B7955] transition cursor-pointer"
             title="Wishlist"
           >
             ♡
           </a>
           <a
             href="#cart"
-            className="text-2xl hover:opacity-80 transition"
+            onClick={(e) => handleNav(e, "cart")}
+            className="text-2xl hover:opacity-80 transition cursor-pointer"
             title="Cart"
-            onClick={(e) => {
-             e.preventDefault();
-             onNavigate("cart");
-             }}
-            >
+          >
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="24"
@@ -81,27 +101,47 @@ function Header({ brandName = "AURA", onNavigate }) {
             </summary>
             <ul className="absolute right-0 top-full mt-4 w-56 bg-white shadow-lg border border-[#DED6CA] rounded-lg p-5 space-y-4 z-50 text-sm text-[#3B0D12]">
               <li>
-                <a href="#home" className="block hover:text-[#9B7955]">
+                <a
+                  href="#home"
+                  onClick={(e) => handleNav(e, "home")}
+                  className="block hover:text-[#9B7955] cursor-pointer"
+                >
                   Home
                 </a>
               </li>
               <li>
-                <a href="#perfumes" className="block hover:text-[#9B7955]">
+                <a
+                  href="#perfumes"
+                  onClick={(e) => handleNav(e, "perfumes")}
+                  className="block hover:text-[#9B7955] cursor-pointer"
+                >
                   Perfumes
                 </a>
               </li>
               <li>
-                <a href="#gift-sets" className="block hover:text-[#9B7955]">
+                <a
+                  href="#gift-sets"
+                  onClick={(e) => handleNav(e, "gift-sets")}
+                  className="block hover:text-[#9B7955] cursor-pointer"
+                >
                   Gifts Sets
                 </a>
               </li>
               <li>
-                <a href="#scent-quiz" className="block hover:text-[#9B7955]">
+                <a
+                  href="#find-your-scent"
+                  onClick={(e) => handleNav(e, "find-your-scent")}
+                  className="block hover:text-[#9B7955] cursor-pointer"
+                >
                   Find Your Scent
                 </a>
               </li>
               <li>
-                <a href="#contact" className="block text-[#9B7955] font-semibold">
+                <a
+                  href="#contact"
+                  onClick={(e) => handleNav(e, "contact")}
+                  className="block text-[#9B7955] font-semibold cursor-pointer"
+                >
                   Contact Us
                 </a>
               </li>

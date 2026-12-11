@@ -5,27 +5,8 @@ import Footer from "./Footer.jsx";
 function Checkout({ cartItems, onBackToCart, onNavigate }) {
   const brandName = "AURA";
 
-  // بيانات تجريبية افتراضية تعمل تلقائياً إذا لم يتم تمرير cartItems من Cart بعد
-  const defaultItems = [
-    {
-      id: 1,
-      name: "Oud Royale Elixir",
-      volume: "100ml",
-      price: 220,
-      quantity: 1,
-      image: "https://images.unsplash.com/photo-1594035910387-fea47794261f?w=300&q=80",
-    },
-    {
-      id: 2,
-      name: "Velvet Rose & Amber",
-      volume: "50ml",
-      price: 165,
-      quantity: 2,
-      image: "https://images.unsplash.com/photo-1541643600914-78b084683601?w=300&q=80",
-    },
-  ];
-
-  const items = cartItems && cartItems.length > 0 ? cartItems : defaultItems;
+  // جلب العطور المختارة من السلة (التي كميتها أكبر من 0) بناءً على بيانات MockAPI
+  const items = (cartItems || []).filter((item) => item.quantity > 0);
 
   // حالات النموذج (State)
   const [shippingInfo, setShippingInfo] = useState({
@@ -46,7 +27,7 @@ function Checkout({ cartItems, onBackToCart, onNavigate }) {
   });
   const [orderPlaced, setOrderPlaced] = useState(false);
 
-  // الحسابات الديناميكية بناءً على منتجات السلة وطريقة الشحن
+  // الحسابات الديناميكية بناءً على منتجات MockAPI المختارة وطريقة الشحن
   const subtotal = items.reduce(
     (sum, item) => sum + item.price * item.quantity,
     0
@@ -106,10 +87,15 @@ function Checkout({ cartItems, onBackToCart, onNavigate }) {
                 Order Confirmed
               </h2>
               <p className="text-[13.5px] text-[#6E5D52] mb-6">
-                Thank you, <span className="font-semibold text-[#3D1D24]">{shippingInfo.fullName || "Valued Client"}</span>. Your AURA fragrances are being prepared at our Flagship Atelier.
+                Thank you,{" "}
+                <span className="font-semibold text-[#3D1D24]">
+                  {shippingInfo.fullName || "Valued Client"}
+                </span>
+                . Your AURA fragrances are being prepared at our Flagship Atelier.
               </p>
               <p className="text-[15px] font-bold text-[#3D1D24] mb-6">
-                Total Paid: <span className="text-[#B89549]">${total.toFixed(2)}</span>
+                Total Paid:{" "}
+                <span className="text-[#B89549]">₪{total.toFixed(2)}</span>
               </p>
               <button
                 type="button"
@@ -264,7 +250,7 @@ function Checkout({ cartItems, onBackToCart, onNavigate }) {
                         >
                           <div className="flex justify-between items-center font-bold text-[13px] text-[#3D1D24]">
                             <span>White-Glove Express</span>
-                            <span className="text-[#B89549]">$25.00</span>
+                            <span className="text-[#B89549]">₪25.00</span>
                           </div>
                           <p className="text-[11px] text-[#6E5D52] mt-1">
                             Next-day delivery
@@ -378,33 +364,39 @@ function Checkout({ cartItems, onBackToCart, onNavigate }) {
                   Order Summary
                 </h2>
 
-                {/* قائمة المنتجات القادمة من Cart */}
+                {/* قائمة المنتجات المختارة من MockAPI */}
                 <div className="space-y-4 pb-6 border-b border-white/10">
-                  {items.map((item) => (
-                    <div
-                      key={item.id}
-                      className="flex items-center justify-between gap-3.5"
-                    >
-                      <div className="flex items-center gap-3.5">
-                        <img
-                          src={item.image}
-                          alt={item.name}
-                          className="w-14 h-14 rounded-[10px] object-cover border border-[#B89549]/40"
-                        />
-                        <div>
-                          <h3 className="font-serif-luxury text-[15px] font-bold text-white">
-                            {item.name}
-                          </h3>
-                          <p className="text-[11.5px] text-[#D8C7B6]">
-                            {item.volume} &bull; Qty: {item.quantity}
-                          </p>
+                  {items.length === 0 ? (
+                    <p className="text-[13px] text-[#D8C7B6] text-center py-4">
+                      No fragrances selected yet. Return to Cart to choose your items.
+                    </p>
+                  ) : (
+                    items.map((item) => (
+                      <div
+                        key={item.id}
+                        className="flex items-center justify-between gap-3.5"
+                      >
+                        <div className="flex items-center gap-3.5">
+                          <img
+                            src={item.image}
+                            alt={item.name}
+                            className="w-14 h-14 rounded-[10px] object-cover border border-[#B89549]/40"
+                          />
+                          <div>
+                            <h3 className="font-serif-luxury text-[15px] font-bold text-white">
+                              {item.name}
+                            </h3>
+                            <p className="text-[11.5px] text-[#D8C7B6]">
+                              {item.volume} &bull; Qty: {item.quantity}
+                            </p>
+                          </div>
                         </div>
+                        <span className="text-[13.5px] font-semibold text-[#F4EBE0]">
+                          ₪{(item.price * item.quantity).toFixed(2)}
+                        </span>
                       </div>
-                      <span className="text-[13.5px] font-semibold text-[#F4EBE0]">
-                        ${(item.price * item.quantity).toFixed(2)}
-                      </span>
-                    </div>
-                  ))}
+                    ))
+                  )}
                 </div>
 
                 {/* تفاصيل الأسعار المحسوبة ديناميكياً */}
@@ -412,19 +404,19 @@ function Checkout({ cartItems, onBackToCart, onNavigate }) {
                   <div className="flex justify-between text-[#D8C7B6]">
                     <span>Subtotal</span>
                     <span className="text-white font-medium">
-                      ${subtotal.toFixed(2)}
+                      ₪{subtotal.toFixed(2)}
                     </span>
                   </div>
                   <div className="flex justify-between text-[#D8C7B6]">
                     <span>Shipping</span>
                     <span className="text-[#B89549] font-medium">
-                      {shippingCost === 0 ? "Free" : `$${shippingCost.toFixed(2)}`}
+                      {shippingCost === 0 ? "Free" : `₪${shippingCost.toFixed(2)}`}
                     </span>
                   </div>
                   <div className="flex justify-between text-[#D8C7B6]">
                     <span>Estimated Tax (8%)</span>
                     <span className="text-white font-medium">
-                      ${estimatedTax.toFixed(2)}
+                      ₪{estimatedTax.toFixed(2)}
                     </span>
                   </div>
                 </div>
@@ -440,16 +432,21 @@ function Checkout({ cartItems, onBackToCart, onNavigate }) {
                     </p>
                   </div>
                   <span className="font-serif-luxury text-[28px] font-bold text-[#B89549]">
-                    ${total.toFixed(2)}
+                    ₪{total.toFixed(2)}
                   </span>
                 </div>
 
                 {/* زر إتمام الطلب */}
                 <button
                   type="submit"
-                  className="w-full bg-[#B89549] hover:bg-[#A6843D] text-[#3D1D24] font-bold text-[12px] tracking-[0.16em] uppercase py-3.5 rounded-full transition duration-200 cursor-pointer"
+                  disabled={items.length === 0}
+                  className={`w-full font-bold text-[12px] tracking-[0.16em] uppercase py-3.5 rounded-full transition duration-200 ${
+                    items.length === 0
+                      ? "bg-[#B89549]/40 text-[#3D1D24]/60 cursor-not-allowed"
+                      : "bg-[#B89549] hover:bg-[#A6843D] text-[#3D1D24] cursor-pointer"
+                  }`}
                 >
-                  PLACE ORDER &bull; ${total.toFixed(2)}
+                  PLACE ORDER &bull; ₪{total.toFixed(2)}
                 </button>
 
                 {onBackToCart && (
