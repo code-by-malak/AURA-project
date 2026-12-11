@@ -1,187 +1,253 @@
 <!DOCTYPE html>
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AURA | Cart</title>
-    <meta name="description" content="DIscover your scent and AURA's laxury fragrances">
-    <link rel="stylesheet" href=""style.css">
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4">  </script>
-</head>
-<body class="bg-[#fcf6ee]">
-<header class="bg-[#F8E5D7] border-b border-[#DED6CA]">
-    <nav class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
-
-        <!--اللوجو -->
-        <a  href="../jana/index.html"
-           class="font-['Playfair_Display'] text-3xl font-serif tracking-[0.2em] font-bold text-[#3B0D12]">
-            AURA
-        </a>
-        <ul class="hidden md:flex items-center gap-8">
-            <li><a href="../jana/index.html" class="hover:text-[#9B7955]">Home</a></li>
-            <li><a href="../mohammad/perfumes.html" class="hover:text-[#9B7955]">Perfumes</a></li>
-                          <li><a href="../jana/giftSets.html"> Gifts Sets </a></li>
-
-            <li><a href="../jana/scentQuiz.html" class="hover:text-[#9B7955]">Find Your Scent</a></li>
-            <li><a href="../malak/contact.html" class="hover:text-[#9B7955]">Contact Us</a></li>
-
-        </ul>
-    <div class="flex items-center gap-4">
-    <a href="../mohammad/wishlist.html" class="text-3xl " title="Wishlist" >♡</a> <!--title لما يجي الماوس عليها بطلع الاسم تبعها-->
-    <a href="../malak/cart.html"  class="text-2xl" title="Cart" > 🛒 </a>
-</div>
+    <title>AURA | Your Cart</title>
+    <meta name="description" content="Discover your scent and AURA's luxury fragrances">
     
-<!--تحويل المنيو لقائمة-->
-            <details class="relative md:hidden"> <!--summary الجزء الي بكبس عليه عشان يبينلي التفاصيل المخفية-->
-                <summary class="list-none cursor-pointer text-3xl">
-                    ☰
-                </summary>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&family=Montserrat:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-[#F8E5D7] text-[#3D1D24] font-['Inter'] flex flex-col min-h-screen">
 
-                <ul class="absolute right-0 top-full mt-4 w-56
-                           bg-white shadow-lg border border-[#DED6CA]
-                           p-5 space-y-5 z-50">
-                    <li><a href="../jana/index.html">Home</a></li>
-                    <li><a href="../mohammad/perfumes.html">Perfumes</a></li>
-                                  <li><a href="../jana/giftSets.html"> Gifts Sets </a></li>
-
-                    <li><a href="../jana/scentQuiz.html">Find Your Scent</a></li>
-                    <li><a href="../malak/contact.html">Contact Us</a></li>
-                </ul>
-            </details> <!--الديتيلز هي التفاصيل الي بدي اخفيها لما الشاشة تتغير-->
-
-        </div>
-    </nav>
-</header>
-
-<footer
-      dir="ltr"
-      class="bg-[#301B20] text-[#BFAEAE] px-8 pt-12 pb-7 font-[Montserrat] text-left"
-    >
-      <div class="max-w-7xl mx-auto">
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-          <div>
-            <h2
-              class="font-['Cormorant_Garamond'] text-2xl font-bold tracking-widest text-[#F2E5CE] mb-3"
-            >
-              AURA
-            </h2>
-
-            <p
-              class="text-[10px] font-semibold tracking-[0.2em] text-[#B99A60] mb-4"
-            >
-              A SCENT THAT STAYS WITH YOU
-            </p>
-
-            <p class="text-xs leading-6">
-              Haute Parfumerie crafting timeless elixirs in Deep Plum and
-              Antique Gold.
-            </p>
-          </div>
-
-          <div>
-            <h3
-              class="font-['Cormorant_Garamond'] text-base font-bold text-[#B99A60] mb-3"
-            >
-              PAGES
-            </h3>
-
-            <ul class="space-y-2 text-xs">
-              <li>
-                <a href="../jana/index.html" class="hover:text-[#D4AE65]">
-                  Home
-                </a>
-              </li>
-
-              <li>
-                <a href="perfumes.html" class="hover:text-[#D4AE65]">
-                  Perfumes
-                </a>
-              </li>
-
-              <li>
-                <a href="../jana/giftSets.html" class="hover:text-[#D4AE65]">
-                  Gift Sets
-                </a>
-              </li>
-
-              <li>
-                <a href="../jana/scentQuiz.html" class="hover:text-[#D4AE65]">
-                  Find Your Scent
-                </a>
-              </li>
+    <!-- الهيدر الجاهز الخاص بك -->
+    <header class="bg-[#F8E5D7] border-b border-[#DED6CA]">
+        <nav class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
+            <a href="../jana/index.html" class="font-['Playfair_Display'] text-3xl font-serif tracking-[0.2em] font-bold text-[#3B0D12]">
+                AURA
+            </a>
+            <ul class="hidden md:flex items-center gap-8">
+                <li><a href="../jana/index.html" class="hover:text-[#9B7955]">Home</a></li>
+                <li><a href="../mohammad/perfumes.html" class="hover:text-[#9B7955]">Perfumes</a></li>
+                <li><a href="../jana/giftSets.html" class="hover:text-[#9B7955]">Gifts Sets</a></li>
+                <li><a href="../jana/scentQuiz.html" class="hover:text-[#9B7955]">Find Your Scent</a></li>
+                <li><a href="../malak/contact.html" class="hover:text-[#9B7955]">Contact Us</a></li>
             </ul>
-          </div>
 
-          <div>
-            <h3
-              class="font-['Cormorant_Garamond'] text-base font-bold text-[#B99A60] mb-3"
-            >
-              CLIENT CARE
-            </h3>
-
-            <ul class="space-y-2 text-xs">
-              <li>
-                <a href="wishlist.html" class="hover:text-[#D4AE65]">
-                  Wishlist
+            <div class="flex items-center gap-4">
+                <a href="../mohammad/wishlist.html" class="text-3xl" title="Wishlist">♡</a>
+                <a href="../malak/cart.html" class="text-2xl hover:opacity-80 transition" title="Cart">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="#3B0D12">
+                        <path d="M18 6h-2c0-2.21-1.79-4-4-4S8 3.79 8 6H6c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-6-2c1.1 0 2 .9 2 2h-4c0-1.1.9-2 2-2zm0 8c-2.76 0-5-2.24-5-5h2c0 1.66 1.34 3 3 3s3-1.34 3-3h2c0 2.76-2.24 5-5 5z"/>
+                    </svg>
                 </a>
-              </li>
 
-              <li>
-                <a href="../malak/cart.html" class="hover:text-[#D4AE65]">
-                  Shopping Cart
-                </a>
-              </li>
-
-              <li>
-                <a href="#" class="hover:text-[#D4AE65]"> Checkout </a>
-              </li>
-
-              <li>
-                <a href="../malak/contact.html" class="hover:text-[#D4AE65]">
-                  Contact Us
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          <div>
-            <h3
-              class="font-['Cormorant_Garamond'] text-base font-bold text-[#B99A60] mb-3"
-            >
-              PRIVATE CIRCLE
-            </h3>
-
-            <p class="text-xs mb-3">
-              Receive private previews of limited releases.
-            </p>
-
-            <div class="flex">
-              <input
-                type="email"
-                aria-label="Email address"
-                placeholder="Email address"
-                class="w-full min-w-0 bg-[#45252D] border border-[#67404A] rounded-l-md px-3 py-2 text-xs outline-none"
-              />
-
-              <button
-                type="button"
-                class="bg-[#B99A60] text-[#301B20] rounded-r-md px-4 py-2 text-[10px] font-bold cursor-pointer hover:bg-[#D4AE65]"
-              >
-                JOIN
-              </button>
+                <details class="relative md:hidden">
+                    <summary class="list-none cursor-pointer text-3xl">☰</summary>
+                    <ul class="absolute right-0 top-full mt-4 w-56 bg-white shadow-lg border border-[#DED6CA] p-5 space-y-5 z-50">
+                        <li><a href="../jana/index.html">Home</a></li>
+                        <li><a href="../mohammad/perfumes.html">Perfumes</a></li>
+                        <li><a href="../jana/giftSets.html">Gifts Sets</a></li>
+                        <li><a href="../jana/scentQuiz.html">Find Your Scent</a></li>
+                        <li><a href="../malak/contact.html">Contact Us</a></li>
+                    </ul>
+                </details>
             </div>
-          </div>
-        </div>
+        </nav>
+    </header>
 
-        <div
-          class="flex flex-col md:flex-row justify-between gap-3 mt-16 text-[10px] text-[#998587]"
-        >
-          <p>© 2026 AURA Perfumes. All Rights Reserved.</p>
+    <!-- محتوى صفحة السلة -->
+    <main class="flex-grow py-14 px-6">
+        <div class="max-w-5xl mx-auto">
+            
+            <div class="text-center mb-12">
+                <p class="text-xs font-bold tracking-[0.2em] text-[#B89549] uppercase mb-2">
+                    SHOPPING BAG
+                </p>
+                <h1 class="font-['Playfair_Display'] text-4xl md:text-5xl font-bold text-[#3D1D24]">
+                    Your Cart
+                </h1>
+            </div>
 
-          <p>All prices displayed in Israeli Shekels (₪ / ILS)</p>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+                
+                <!-- هنا سيتم عرض المنتجات ديناميكياً عبر JavaScript -->
+                <div id="cart-items-box" class="lg:col-span-2 space-y-4">
+                    <!-- المنتجات تظهر هنا تلقائياً -->
+                </div>
+
+                <!-- ملخص السلة (Bag Summary) -->
+                <div class="bg-[#3D1D24] text-[#F4EBE0] rounded-2xl p-8">
+                    <h2 class="font-['Playfair_Display'] text-2xl font-bold text-[#B89549] mb-6">
+                        Bag Summary
+                    </h2>
+
+                    <div class="space-y-4 text-xs border-b border-white/15 pb-6">
+                        <div class="flex justify-between">
+                            <span class="text-[#D5C3AE]">Items Subtotal</span>
+                            <span id="cart-subtotal" class="font-semibold text-white">₪0</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-[#D5C3AE]">Luxury Gift Wrapping</span>
+                            <span class="text-[#B89549]">Complimentary</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-[#D5C3AE]">Insured Courier Delivery</span>
+                            <span class="text-[#B89549]">Complimentary</span>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between items-center py-6">
+                        <span class="text-sm font-bold text-white">Total (ILS)</span>
+                        <span id="cart-total" class="text-xl font-bold text-[#B89549]">₪0</span>
+                    </div>
+
+                    <!-- زر الانتقال لصفحة الدفع -->
+                    <a id="checkout-btn" href="checkout.html" class="block w-full bg-[#B89549] hover:bg-[#A3823B] text-[#3D1D24] text-center font-bold text-xs tracking-[0.15em] uppercase py-4 rounded-full">
+                        PROCEED TO CHECKOUT →
+                    </a>
+                </div>
+
+            </div>
         </div>
-      </div>
+    </main>
+
+    <!-- الفوتر الجاهز الخاص بك -->
+    <footer dir="ltr" class="bg-[#301B20] text-[#BFAEAE] px-8 pt-12 pb-7 font-[Montserrat] text-left">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div>
+                    <h2 class="font-['Cormorant_Garamond'] text-2xl font-bold tracking-widest text-[#F2E5CE] mb-3">AURA</h2>
+                    <p class="text-[10px] font-semibold tracking-[0.2em] text-[#B99A60] mb-4">A SCENT THAT STAYS WITH YOU</p>
+                    <p class="text-xs leading-6">Haute Parfumerie crafting timeless elixirs in Deep Plum and Antique Gold.</p>
+                </div>
+                <div>
+                    <h3 class="font-['Cormorant_Garamond'] text-base font-bold text-[#B99A60] mb-3">PAGES</h3>
+                    <ul class="space-y-2 text-xs">
+                        <li><a href="../jana/index.html" class="hover:text-[#D4AE65]">Home</a></li>
+                        <li><a href="../mohammad/perfumes.html" class="hover:text-[#D4AE65]">Perfumes</a></li>
+                        <li><a href="../jana/giftSets.html" class="hover:text-[#D4AE65]">Gift Sets</a></li>
+                        <li><a href="../jana/scentQuiz.html" class="hover:text-[#D4AE65]">Find Your Scent</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-['Cormorant_Garamond'] text-base font-bold text-[#B99A60] mb-3">CLIENT CARE</h3>
+                    <ul class="space-y-2 text-xs">
+                        <li><a href="../mohammad/wishlist.html" class="hover:text-[#D4AE65]">Wishlist</a></li>
+                        <li><a href="../malak/cart.html" class="hover:text-[#D4AE65]">Shopping Cart</a></li>
+                        <li><a href="checkout.html" class="hover:text-[#D4AE65]">Checkout</a></li>
+                        <li><a href="../malak/contact.html" class="hover:text-[#D4AE65]">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-['Cormorant_Garamond'] text-base font-bold text-[#B99A60] mb-3">PRIVATE CIRCLE</h3>
+                    <p class="text-xs mb-3">Receive private previews of limited releases.</p>
+                    <div class="flex">
+                        <input type="email" placeholder="Email address" class="w-full min-w-0 bg-[#45252D] border border-[#67404A] rounded-l-md px-3 py-2 text-xs outline-none" />
+                        <button type="button" class="bg-[#B99A60] text-[#301B20] rounded-r-md px-4 py-2 text-[10px] font-bold cursor-pointer hover:bg-[#D4AE65]">JOIN</button>
+                    </div>
+                </div>
+            </div>
+            <div class="flex flex-col md:flex-row justify-between gap-3 mt-16 text-[10px] text-[#998587]">
+                <p>© 2026 AURA Perfumes. All Rights Reserved.</p>
+                <p>All prices displayed in Israeli Shekels (₪ / ILS)</p>
+            </div>
+        </div>
     </footer>
 
+    <!-- كود JavaScript بسيط لقراءة وتحديث السلة -->
+    <script>
+        // جلب العطور المحفوظة في المتصفح (أو وضع عطور تجريبية إذا كانت السلة فارغة لأول مرة)
+        let cart = JSON.parse(localStorage.getItem("aura_cart"));
+        
+        if (!cart) {
+            cart = [
+                { name: "Velvet Rose & Amber", price: 380, qty: 1 },
+                { name: "Royal Oud Elixir", price: 450, qty: 2 }
+            ];
+            localStorage.setItem("aura_cart", JSON.stringify(cart));
+        }
+
+        // دالة عرض المنتجات وحساب المجموع
+        function showCart() {
+            const box = document.getElementById("cart-items-box");
+            const subtotalText = document.getElementById("cart-subtotal");
+            const totalText = document.getElementById("cart-total");
+            const checkoutBtn = document.getElementById("checkout-btn");
+
+            box.innerHTML = "";
+            let total = 0;
+
+            // إذا كانت السلة فارغة
+            if (cart.length === 0) {
+                box.innerHTML = `
+                    <div class="bg-[#F4EBE0] border border-[#E6D6C1] rounded-2xl p-10 text-center">
+                        <p class="text-base font-bold text-[#3D1D24] mb-2">Your cart is currently empty.</p>
+                        <a href="../mohammad/perfumes.html" class="text-xs text-[#B89549] underline font-bold">Explore Perfumes →</a>
+                    </div>
+                `;
+                subtotalText.innerText = "₪0";
+                totalText.innerText = "₪0";
+                checkoutBtn.style.pointerEvents = "none";
+                checkoutBtn.style.opacity = "0.5";
+                return;
+            }
+
+            checkoutBtn.style.pointerEvents = "auto";
+            checkoutBtn.style.opacity = "1";
+
+            // المرور على كل عطر في السلة ورسم البطاقة الخاصة به
+            for (let i = 0; i < cart.length; i++) {
+                let item = cart[i];
+                let itemTotal = item.price * item.qty;
+                total = total + itemTotal;
+
+                box.innerHTML += `
+                    <div class="bg-[#F4EBE0] border border-[#E6D6C1] rounded-2xl p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <div class="flex items-center gap-5 w-full sm:w-auto">
+                            <div class="w-16 h-20 bg-[#3D1D24] rounded-xl flex items-center justify-center text-[#B89549] shrink-0">
+                                <div class="border border-[#B89549] w-7 h-10 rounded-sm flex items-center justify-center text-[10px] font-serif">A</div>
+                            </div>
+                            <div>
+                                <h2 class="font-['Playfair_Display'] text-lg font-bold text-[#3D1D24]">${item.name}</h2>
+                                <p class="text-xs text-[#7A685B] mt-1">Unit Price: ₪${item.price}</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between sm:justify-end gap-6 w-full sm:w-auto">
+                            <div class="flex items-center bg-[#E6D7C5] border border-[#D5C3AE] rounded-full px-3 py-1 gap-4">
+                                <button type="button" onclick="changeQty(${i}, -1)" class="text-sm font-bold text-[#3D1D24] cursor-pointer">-</button>
+                                <span class="text-sm font-semibold">${item.qty}</span>
+                                <button type="button" onclick="changeQty(${i}, 1)" class="text-sm font-bold text-[#3D1D24] cursor-pointer">+</button>
+                            </div>
+
+                            <span class="font-bold text-base text-[#3D1D24]">₪${itemTotal}</span>
+
+                            <button type="button" onclick="removeItem(${i})" class="text-[#7A685B] hover:text-red-700 text-sm cursor-pointer" title="Remove">🗑️</button>
+                        </div>
+                    </div>
+                `;
+            }
+
+            // تحديث المجموع النهائي وحفظ التغييرات
+            subtotalText.innerText = "₪" + total;
+            totalText.innerText = "₪" + total;
+            localStorage.setItem("aura_cart", JSON.stringify(cart));
+        }
+
+        // دالة تغيير الكمية (+ أو -)
+        function changeQty(index, amount) {
+            cart[index].qty += amount;
+            if (cart[index].qty <= 0) {
+                cart.splice(index, 1);
+            }
+            showCart();
+        }
+
+        // دالة حذف العطر
+        function removeItem(index) {
+            cart.splice(index, 1);
+            showCart();
+        }
+
+        // تشغيل الدالة عند فتح الصفحة
+        showCart();
+    </script>
 
 </body>
 </html>

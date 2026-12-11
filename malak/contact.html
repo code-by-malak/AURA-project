@@ -1,59 +1,264 @@
 <!DOCTYPE html>
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AURA | Contact Us</title>
-    <meta name="description" content="DIscover your scent and AURA's laxury fragrances">
-    <link rel="stylesheet" href=""style.css">
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4">  </script>
-</head>
-<body class="bg-[#fcf6ee]">
-<header class="bg-[#F8E5D7] border-b border-[#DED6CA]">
-    <nav class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
-
-        <!--اللوجو -->
-        <a  href="../jana/index.html"
-           class="font-['Playfair_Display'] text-3xl font-serif tracking-[0.2em] font-bold text-[#3B0D12]">
-            AURA
-        </a>
-        <ul class="hidden md:flex items-center gap-8">
-            <li><a href="../jana/index.html" class="hover:text-[#9B7955]">Home</a></li>
-            <li><a href="../mohammad/perfumes.html" class="hover:text-[#9B7955]">Perfumes</a></li>
-                          <li><a href="../jana/giftSets.html"> Gifts Sets </a></li>
-
-            <li><a href="../jana/scentQuiz.html" class="hover:text-[#9B7955]">Find Your Scent</a></li>
-            <li><a href="../malak/contact.html" class="hover:text-[#9B7955]">Contact Us</a></li>
-
-        </ul>
-
-    <div class="flex items-center gap-4">
-    <a href="../mohammad/wishlist.html" class="text-3xl " title="Wishlist" >♡</a> <!--title لما يجي الماوس عليها بطلع الاسم تبعها-->
-    <a href="../malak/cart.html"  class="text-2xl" title="Cart" > 🛒 </a>
-</div>
+    <meta name="description" content="Discover your scent and AURA's luxury fragrances">
     
-<!--تحويل المنيو لقائمة-->
-            <details class="relative md:hidden"> <!--summary الجزء الي بكبس عليه عشان يبينلي التفاصيل المخفية-->
-                <summary class="list-none cursor-pointer text-3xl">
-                    ☰
-                </summary>
+    <!-- الخطوط المطابقة للتصميم -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-[#F8E5D7] text-[#3D1D24] font-['Inter'] flex flex-col min-h-screen antialiased">
 
-                <ul class="absolute right-0 top-full mt-4 w-56
-                           bg-white shadow-lg border border-[#DED6CA]
-                           p-5 space-y-5 z-50">
-                    <li><a href="../jana/index.html">Home</a></li>
-                    <li><a href="../mohammad/perfumes.html">Perfumes</a></li>
-                                  <li><a href="../jana/giftSets.html"> Gifts Sets </a></li>
+    <!-- الهيدر بنفس لون خلفية الصفحة -->
+    <header class="bg-[#F8E5D7] border-b border-[#DED6CA]">
+        <nav class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
+            <!-- اللوجو -->
+            <a href="../jana/index.html"
+               class="font-['Playfair_Display'] text-3xl font-serif tracking-[0.2em] font-bold text-[#3B0D12]">
+                AURA
+            </a>
 
-                    <li><a href="../jana/scentQuiz.html">Find Your Scent</a></li>
-                    <li><a href="../malak/contact.html">Contact Us</a></li>
-                </ul>
-            </details> <!--الديتيلز هي التفاصيل الي بدي اخفيها لما الشاشة تتغير-->
+            <!-- القائمة الرئيسية -->
+            <ul class="hidden md:flex items-center gap-8 text-sm font-medium text-[#3B0D12]">
+                <li><a href="../jana/index.html" class="hover:text-[#9B7955] transition">Home</a></li>
+                <li><a href="../mohammad/perfumes.html" class="hover:text-[#9B7955] transition">Perfumes</a></li>
+                <li><a href="../jana/giftSets.html" class="hover:text-[#9B7955] transition">Gifts Sets</a></li>
+                <li><a href="../jana/scentQuiz.html" class="hover:text-[#9B7955] transition">Find Your Scent</a></li>
+                <li><a href="../malak/contact.html" class="text-[#9B7955] font-semibold">Contact Us</a></li>
+            </ul>
 
+            <!-- الأيقونات + قائمة الموبايل -->
+            <div class="flex items-center gap-4">
+                <a href="../mohammad/wishlist.html" class="text-3xl text-[#3B0D12] hover:text-[#9B7955] transition" title="Wishlist">♡</a>
+                <a href="../malak/cart.html" class="text-2xl hover:opacity-80 transition" title="Cart">
+                    <svg xmlns="http://w3.org" width="24" height="24" viewBox="0 0 24 24" fill="#3B0D12">
+                      <path d="M18 6h-2c0-2.21-1.79-4-4-4S8 3.79 8 6H6c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-6-2c1.1 0 2 .9 2 2h-4c0-1.1.9-2 2-2zm0 8c-2.76 0-5-2.24-5-5h2c0 1.66 1.34 3 3 3s3-1.34 3-3h2c0 2.76-2.24 5-5 5z"/>
+                    </svg>
+                </a>
+
+                <details class="relative md:hidden">
+                    <summary class="list-none cursor-pointer text-3xl text-[#3B0D12]">☰</summary>
+                    <ul class="absolute right-0 top-full mt-4 w-56 bg-white shadow-lg border border-[#DED6CA] rounded-lg p-5 space-y-4 z-50 text-sm text-[#3B0D12]">
+                        <li><a href="../jana/index.html" class="block hover:text-[#9B7955]">Home</a></li>
+                        <li><a href="../mohammad/perfumes.html" class="block hover:text-[#9B7955]">Perfumes</a></li>
+                        <li><a href="../jana/giftSets.html" class="block hover:text-[#9B7955]">Gifts Sets</a></li>
+                        <li><a href="../jana/scentQuiz.html" class="block hover:text-[#9B7955]">Find Your Scent</a></li>
+                        <li><a href="../malak/contact.html" class="block text-[#9B7955] font-semibold">Contact Us</a></li>
+                    </ul>
+                </details>
+            </div>
+        </nav>
+    </header>
+
+    <!-- محتوى الـ Body المطابق للصورة -->
+    <main class="flex-grow flex items-center justify-center py-14 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-[1040px] w-full mx-auto">
+            
+            <!-- العنوان العلوي -->
+            <div class="text-center mb-10">
+                <p class="text-[11px] font-bold tracking-[0.22em] text-[#B89549] uppercase mb-2">
+                    PRIVATE CONCIERGE
+                </p>
+                <h1 class="font-['Playfair_Display'] text-[40px] sm:text-[46px] font-bold text-[#3D1D24] leading-tight mb-2.5">
+                    Contact Us
+                </h1>
+                <p class="text-[13.5px] text-[#6E5D52] max-w-xl mx-auto">
+                    Inquiries regarding custom engravings, bespoke gifting, or fragrance consultations.
+                </p>
+            </div>
+
+            <!-- البطاقتان المتجاورتان -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+                
+                <!-- البطاقة اليسرى: Send an Inquiry -->
+                <section class="bg-[#F4EBE0] rounded-[18px] p-8 sm:p-10 shadow-[0_4px_20px_rgba(61,29,36,0.04)] border border-[#E6D6C1]/60">
+                    <h2 class="font-['Playfair_Display'] text-[24px] font-bold text-[#3D1D24] mb-6">
+                        Send an Inquiry
+                    </h2>
+
+                    <form action="#" method="POST" class="space-y-5">
+                        <!-- FULL NAME -->
+                        <div>
+                            <label for="full-name" class="block text-[10.5px] font-bold tracking-[0.12em] uppercase text-[#3D1D24] mb-2">
+                                FULL NAME
+                            </label>
+                            <input 
+                                type="text" 
+                                id="full-name" 
+                                name="full_name"
+                                placeholder="Your full name" 
+                                class="w-full bg-[#E6D7C5] border border-[#D4C2AD] rounded-[8px] px-4 py-3 text-[13.5px] text-[#3D1D24] placeholder-[#A69585] focus:outline-none focus:border-[#B89549] transition"
+                            >
+                        </div>
+
+                        <!-- EMAIL ADDRESS -->
+                        <div>
+                            <label for="email" class="block text-[10.5px] font-bold tracking-[0.12em] uppercase text-[#3D1D24] mb-2">
+                                EMAIL ADDRESS
+                            </label>
+                            <input 
+                                type="email" 
+                                id="email" 
+                                name="email"
+                                placeholder="name@example.com" 
+                                class="w-full bg-[#E6D7C5] border border-[#D4C2AD] rounded-[8px] px-4 py-3 text-[13.5px] text-[#3D1D24] placeholder-[#A69585] focus:outline-none focus:border-[#B89549] transition"
+                            >
+                        </div>
+
+                        <!-- TOPIC -->
+                        <div>
+                            <label for="topic" class="block text-[10.5px] font-bold tracking-[0.12em] uppercase text-[#3D1D24] mb-2">
+                                TOPIC
+                            </label>
+                            <div class="relative">
+                                <select 
+                                    id="topic" 
+                                    name="topic"
+                                    class="w-full appearance-none bg-[#E6D7C5] border border-[#D4C2AD] rounded-[8px] px-4 py-3 text-[13.5px] text-[#3D1D24] focus:outline-none focus:border-[#B89549] transition cursor-pointer"
+                                >
+                                    <option value="engraving">Custom Bottle Engraving</option>
+                                    <option value="gifting">Bespoke Gifting</option>
+                                    <option value="consultation">Fragrance Consultation</option>
+                                    <option value="general">General Inquiry</option>
+                                </select>
+                                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3.5 text-[#3D1D24]">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 9l4-4 4 4m0 6l-4 4-4-4" />
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- MESSAGE -->
+                        <div>
+                            <label for="message" class="block text-[10.5px] font-bold tracking-[0.12em] uppercase text-[#3D1D24] mb-2">
+                                MESSAGE
+                            </label>
+                            <textarea 
+                                id="message" 
+                                name="message"
+                                rows="4" 
+                                placeholder="How may we assist you?" 
+                                class="w-full bg-[#E6D7C5] border border-[#D4C2AD] rounded-[8px] px-4 py-3 text-[13.5px] text-[#3D1D24] placeholder-[#A69585] focus:outline-none focus:border-[#B89549] transition resize-none"
+                            ></textarea>
+                        </div>
+
+                        <!-- SEND MESSAGE BUTTON -->
+                        <div class="pt-2">
+                            <button 
+                                type="submit" 
+                                class="w-full bg-[#B89549] hover:bg-[#A6843D] text-[#3D1D24] font-bold text-[11.5px] tracking-[0.15em] uppercase py-3.5 rounded-full transition duration-200 cursor-pointer"
+                            >
+                                SEND MESSAGE
+                            </button>
+                        </div>
+                    </form>
+                </section>
+
+                <!-- البطاقة اليمنى: AURA Fragrance House -->
+                <section class="bg-[#3D1D24] text-[#F4EBE0] rounded-[18px] p-8 sm:p-10 shadow-[0_4px_20px_rgba(61,29,36,0.08)] flex flex-col justify-between">
+                    <div>
+                        <p class="text-[10.5px] font-bold tracking-[0.2em] text-[#B89549] uppercase mb-2">
+                            FLAGSHIP ATELIER
+                        </p>
+                        <h2 class="font-['Playfair_Display'] text-[26px] font-bold text-[#B89549] mb-8">
+                            AURA Fragrance House
+                        </h2>
+
+                        <!-- تفاصيل الموقع والتواصل -->
+                        <div class="space-y-6">
+                            <!-- Location -->
+                            <div class="flex items-start gap-3.5">
+                                <div class="text-[#B89549] mt-0.5 shrink-0">
+                                    <svg class="w-[18px] h-[18px]" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h3 class="text-[12.5px] font-bold text-white leading-snug">Atelier Location</h3>
+                                    <p class="text-[12.5px] text-[#D8C7B6] mt-0.5">Street 15 , Nablus-Palestine</p>
+                                </div>
+                            </div>
+
+                            <!-- Client Concierge -->
+                            <div class="flex items-start gap-3.5">
+                                <div class="text-[#B89549] mt-0.5 shrink-0">
+                                    <svg class="w-[18px] h-[18px]" fill="currentColor" viewBox="0 0 20 20">
+                                        <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h3 class="text-[12.5px] font-bold text-white leading-snug">Client Concierge</h3>
+                                    <p class="text-[12.5px] text-[#D8C7B6] mt-0.5">+972 5 6542 8900</p>
+                                </div>
+                            </div>
+
+                            <!-- Email -->
+                            <div class="flex items-start gap-3.5">
+                                <div class="text-[#B89549] mt-0.5 shrink-0">
+                                    <svg class="w-[18px] h-[18px]" fill="currentColor" viewBox="0 0 20 20">
+                                        <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" />
+                                        <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h3 class="text-[12.5px] font-bold text-white leading-snug">Email</h3>
+                                    <p class="text-[12.5px] text-[#D8C7B6] mt-0.5">concierge@aura-perfumes.com</p>
+                                </div>
+                            </div>
+
+                            <!-- Boutique Hours -->
+                            <div class="flex items-start gap-3.5">
+                                <div class="text-[#B89549] mt-0.5 shrink-0">
+                                    <svg class="w-[18px] h-[18px]" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h3 class="text-[12.5px] font-bold text-white leading-snug">Boutique Hours</h3>
+                                    <p class="text-[12.5px] text-[#D8C7B6] mt-0.5">Sunday – Thursday: 10:00 AM – 10:00 PM</p>
+                                    <p class="text-[12.5px] text-[#D8C7B6] mt-0.5">Friday: 03:30 PM – 09:30 PM</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- أسفل البطاقة اليمنى (الشعار وأيقونات السوشيال ميديا) -->
+                    <div class="pt-6 mt-12 border-t border-white/10 flex items-center justify-between">
+                        <span class="text-[10px] tracking-[0.18em] uppercase text-[#A89888]">
+                            AURA — A SCENT THAT STAYS WITH YOU
+                        </span>
+                        
+                        <div class="flex items-center gap-3 text-[#B89549]">
+                            <!-- Instagram -->
+                            <a href="#" aria-label="Instagram" class="hover:text-white transition">
+                                <svg class="w-[16px] h-[16px]" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                                </svg>
+                            </a>
+                            <!-- Facebook -->
+                            <a href="#" aria-label="Facebook" class="hover:text-white transition">
+                                <svg class="w-[16px] h-[16px]" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 2.04c-5.5 0-10 4.49-10 10.02 0 5 3.66 9.15 8.44 9.9v-7H7.9v-2.9h2.54V9.85c0-2.51 1.49-3.89 3.78-3.89 1.09 0 2.23.19 2.23.19v2.47h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.45 2.9h-2.33v7a10 10 0 0 0 8.44-9.9c0-5.53-4.5-10.02-10-10.02z"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
         </div>
-    </nav>
-</header>
+    </main>
 
-<footer
+    <!-- الفوتر الخاص بموقعك -->
+   <footer
       dir="ltr"
       class="bg-[#301B20] text-[#BFAEAE] px-8 pt-12 pb-7 font-[Montserrat] text-left"
     >

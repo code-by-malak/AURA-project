@@ -1,0 +1,18 @@
+@import "tailwindcss";
+
+:root {
+  --font-serif-luxury: "Playfair Display", Georgia, serif;
+  --font-sans-clean: "Inter", sans-serif;
+}
+
+.font-serif-luxury {
+  font-family: var(--font-serif-luxury);
+}
+
+.font-sans-clean {
+  font-family: var(--font-sans-clean);
+}
+
+body {
+  font-family: var(--font-sans-clean);
+}
