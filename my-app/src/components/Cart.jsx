@@ -1,4 +1,3 @@
-import { useState } from "react";
 import Header from "./Header.jsx";
 import Footer from "./Footer.jsx";
 import useCounter from "../hooks/useCounter.js";
@@ -35,7 +34,7 @@ function CartItem({ item, onQuantityChange, onRemove }) {
           </h3>
           <p className="text-[12.5px] text-[#6E5D52]">{item.volume}</p>
           <p className="text-[14px] font-bold text-[#3D1D24] mt-1">
-            ${item.price.toFixed(2)}
+            ₪{item.price.toFixed(2)}
           </p>
         </div>
       </div>
@@ -64,8 +63,8 @@ function CartItem({ item, onQuantityChange, onRemove }) {
         </div>
 
         {/* مجموع سعر هذا المنتج */}
-        <span className="font-serif-luxury text-[18px] font-bold text-[#3D1D24] min-w-[75px] text-right">
-          ${(item.price * count).toFixed(2)}
+        <span className="font-serif-luxury text-[18px] font-bold text-[#3D1D24] min-w-[85px] text-right">
+          ₪{(item.price * count).toFixed(2)}
         </span>
 
         {/* زر إزالة المنتج */}
@@ -82,36 +81,13 @@ function CartItem({ item, onQuantityChange, onRemove }) {
   );
 }
 
-function Cart({ cartItems, setCartItems, onProceedToCheckout, onNavigate }) {
+function Cart({ cartItems, setCartItems, loading, onProceedToCheckout, onNavigate }) {
   const brandName = "AURA";
 
-  // حالة محلية احتياطية في حال تم تشغيل Cart.jsx لوحده بدون App.jsx
-  const [localItems, setLocalItems] = useState([
-    {
-      id: 1,
-      name: "Oud Royale Elixir",
-      volume: "100ml",
-      price: 220,
-      quantity: 1,
-      image:
-        "https://images.unsplash.com/photo-1594035910387-fea47794261f?w=300&q=80",
-    },
-    {
-      id: 2,
-      name: "Velvet Rose & Amber",
-      volume: "50ml",
-      price: 165,
-      quantity: 2,
-      image:
-        "https://images.unsplash.com/photo-1541643600914-78b084683601?w=300&q=80",
-    },
-  ]);
-
-  const items = cartItems || localItems;
-  const updateItems = setCartItems || setLocalItems;
+  const items = cartItems || [];
 
   function handleQuantityChange(id, newQuantity) {
-    updateItems((prevItems) =>
+    setCartItems((prevItems) =>
       prevItems.map((item) =>
         item.id === id ? { ...item, quantity: newQuantity } : item
       )
@@ -119,7 +95,7 @@ function Cart({ cartItems, setCartItems, onProceedToCheckout, onNavigate }) {
   }
 
   function handleRemoveItem(id) {
-    updateItems((prevItems) => prevItems.filter((item) => item.id !== id));
+    setCartItems((prevItems) => prevItems.filter((item) => item.id !== id));
   }
 
   const subtotal = items.reduce(
@@ -146,7 +122,13 @@ function Cart({ cartItems, setCartItems, onProceedToCheckout, onNavigate }) {
             </p>
           </div>
 
-          {items.length === 0 ? (
+          {loading ? (
+            <div className="bg-[#F4EBE0] rounded-[18px] p-12 text-center border border-[#E6D6C1]">
+              <p className="font-serif-luxury text-[22px] font-bold text-[#3D1D24]">
+                Loading AURA Collection...
+              </p>
+            </div>
+          ) : items.length === 0 ? (
             <div className="bg-[#F4EBE0] rounded-[18px] p-12 text-center border border-[#E6D6C1]">
               <h2 className="font-serif-luxury text-[24px] font-bold text-[#3D1D24] mb-2">
                 Your Shopping Bag is Empty
@@ -182,7 +164,7 @@ function Cart({ cartItems, setCartItems, onProceedToCheckout, onNavigate }) {
                   <div className="flex justify-between text-[#D8C7B6]">
                     <span>Items ({items.reduce((acc, i) => acc + i.quantity, 0)})</span>
                     <span className="text-white font-medium">
-                      ${subtotal.toFixed(2)}
+                      ₪{subtotal.toFixed(2)}
                     </span>
                   </div>
                   <div className="flex justify-between text-[#D8C7B6]">
@@ -196,7 +178,7 @@ function Cart({ cartItems, setCartItems, onProceedToCheckout, onNavigate }) {
                     ESTIMATED SUBTOTAL
                   </span>
                   <span className="font-serif-luxury text-[28px] font-bold text-[#B89549]">
-                    ${subtotal.toFixed(2)}
+                    ₪{subtotal.toFixed(2)}
                   </span>
                 </div>
 
