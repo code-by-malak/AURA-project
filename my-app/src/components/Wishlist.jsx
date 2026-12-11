@@ -1,68 +1,13 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import Header from "./Header.jsx";
-import Footer from "./Footer.jsx";
-import usePerfumes from "../hooks/usePerfumes";
-import useGiftSets from "../hooks/useGiftSets";
+import { productKey, volumeOf } from "../products.js";
 
-function Wishlist({ favorites, onToggle }) {
-  const {
-    perfumes,
-    loading: perfumesLoading,
-    error: perfumesError,
-  } = usePerfumes();
-  const {
-    giftSets,
-    loading: giftSetsLoading,
-    error: giftSetsError,
-  } = useGiftSets();
+function Wishlist({ wishlistItems = [], onToggleWishlist, onAddToCart }) {
   const [addedId, setAddedId] = useState(null);
-
-  const favoritePerfumes = perfumes.filter((perfume) =>
-    favorites.some((id) => String(id) === String(perfume.id)),
-  );
-
-  if (perfumesLoading || giftSetsLoading) return <p>Loading...</p>;
-
-  if (perfumesError || giftSetsError)
-    return <p>{perfumesError || giftSetsError}</p>;
-
+  const favoritePerfumes = wishlistItems;
   function addToCart(perfume) {
-    let cart;
-
-    try {
-      cart = JSON.parse(localStorage.getItem("auraCart"));
-    } catch {
-      cart = [];
-    }
-
-    if (!Array.isArray(cart)) {
-      cart = [];
-    }
-
-    const volume = perfume.size.split("·")[1].trim();
-
-    const existingItem = cart.find(
-      (item) => item.id === perfume.id && item.size === volume,
-    );
-
-    if (existingItem) {
-      existingItem.quantity += 1;
-    } else {
-      cart.push({
-        id: perfume.id,
-        name: perfume.name,
-        brand: perfume.brand,
-        image: perfume.image,
-        size: volume,
-        price: perfume.price,
-        quantity: 1,
-      });
-    }
-
-    localStorage.setItem("auraCart", JSON.stringify(cart));
-
-    setAddedId(perfume.id);
+    onAddToCart({ ...perfume, quantity: 1 });
+    setAddedId(productKey(perfume));
   }
 
   return (
@@ -86,7 +31,7 @@ function Wishlist({ favorites, onToggle }) {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {favoritePerfumes.map((perfume) => (
               <article
-                key={perfume.id}
+                key={productKey(perfume)}
                 className="bg-[#45202D] rounded-xl overflow-hidden shadow-lg border border-[#67404A] text-[#F4E5CE] relative flex flex-col"
               >
                 {/* Remove from Wishlist */}
@@ -95,7 +40,7 @@ function Wishlist({ favorites, onToggle }) {
                   type="button"
                   aria-label={`Remove ${perfume.name} from wishlist`}
                   title="Remove from Wishlist"
-                  onClick={() => onToggle(perfume.id)}
+                  onClick={() => onToggleWishlist(perfume)}
                   className="absolute top-3 right-3 text-2xl text-[#D4AE65] z-10 cursor-pointer hover:text-[#B18B50]"
                 >
                   ♥
@@ -107,8 +52,8 @@ function Wishlist({ favorites, onToggle }) {
                   <img
                     src={perfume.image}
                     referrerPolicy="no-referrer"
-                    alt={perfume.alt}
-                    className={`w-full h-full ${perfume.imageWidth} object-contain object-center mix-blend-multiply`}
+                    alt={perfume.name}
+                    className={`w-full h-full ${perfume.imageWidth || ""} object-contain object-center mix-blend-multiply`}
                   />
                 </div>
 
@@ -129,13 +74,13 @@ function Wishlist({ favorites, onToggle }) {
 
                   <div className="flex items-center justify-center gap-3 mb-5">
                     <span className="border border-[#67404A] rounded-full px-3 py-1 text-[10px] text-[#D4AE65]">
-                      {perfume.concentration === "edt"
+                      {perfume.type === "giftSet" ? "Gift Set" : perfume.concentration === "edt"
                         ? "Eau De Toilette"
                         : "Eau De Parfum"}
                     </span>
 
                     <Link
-                      to={`/perfumes/${perfume.id}`}
+                      to={perfume.type === "giftSet" ? "/gift-sets" : `/perfumes/${perfume.id}`}
                       className="text-xs text-[#D4AE65] underline hover:text-[#F4E5CE]"
                     >
                       Details
@@ -147,7 +92,7 @@ function Wishlist({ favorites, onToggle }) {
                   <div className="border-t border-[#67404A] pt-4 flex items-center justify-between mt-auto">
                     <div className="text-left">
                       <p className="text-[10px] tracking-wider text-[#D8C5BC]">
-                        {perfume.size.split("·")[1].trim().toUpperCase()}
+                        {volumeOf(perfume).toUpperCase()}
                       </p>
 
                       <p className="text-xl font-bold text-[#D4AE65]">
@@ -160,7 +105,7 @@ function Wishlist({ favorites, onToggle }) {
                       onClick={() => addToCart(perfume)}
                       className="bg-[#D4AE65] text-[#45202D] px-5 py-2.5 rounded-full text-xs font-bold hover:bg-[#E8C986] cursor-pointer"
                     >
-                      {addedId === perfume.id ? "✓ ADDED" : "+ ADD"}
+                      {addedId === productKey(perfume) ? "✓ ADDED" : "+ ADD"}
                     </button>
                   </div>
                 </div>
