@@ -1,21 +1,9 @@
-import Header from "./Header.jsx";
-import Footer from "./Footer.jsx";
-import useCounter from "../hooks/useCounter.js";
+import { cartKey } from "../products.js";
 
 function CartItem({ item, onQuantityChange, onRemove }) {
-  const { count, increment, decrement } = useCounter(item.quantity, 0);
-
-  function handleIncrease() {
-    increment();
-    onQuantityChange(item.id, count + 1);
-  }
-
-  function handleDecrease() {
-    if (count > 0) {
-      decrement();
-      onQuantityChange(item.id, count - 1);
-    }
-  }
+  const count = item.quantity;
+  function handleIncrease() { onQuantityChange(cartKey(item), count + 1); }
+  function handleDecrease() { if (count > 1) onQuantityChange(cartKey(item), count - 1); }
 
   return (
     <div className="bg-[#F4EBE0] rounded-[16px] p-5 border border-[#E6D6C1]/80 flex flex-col sm:flex-row items-center justify-between gap-4">
@@ -27,14 +15,14 @@ function CartItem({ item, onQuantityChange, onRemove }) {
         />
         <div>
           <p className="text-[10px] font-bold tracking-[0.18em] text-[#B89549] uppercase">
-            EAU DE PARFUM
+            {item.type === "giftSet" ? "GIFT SET" : item.concentration?.toUpperCase() || "FRAGRANCE"}
           </p>
           <h3 className="font-serif-luxury text-[20px] font-bold text-[#3D1D24]">
             {item.name}
           </h3>
           <p className="text-[12.5px] text-[#6E5D52]">{item.volume}</p>
           <p className="text-[14px] font-bold text-[#3D1D24] mt-1">
-            ₪{item.price.toFixed(2)}
+            ₪{Number(item.price).toFixed(2)}
           </p>
         </div>
       </div>
@@ -70,7 +58,7 @@ function CartItem({ item, onQuantityChange, onRemove }) {
         {/* زر إزالة المنتج */}
         <button
           type="button"
-          onClick={() => onRemove(item.id)}
+          onClick={() => onRemove(cartKey(item))}
           aria-label="Remove item"
           className="text-[#9B7955] hover:text-[#3D1D24] text-[13px] font-bold px-2 cursor-pointer"
         >
@@ -81,21 +69,20 @@ function CartItem({ item, onQuantityChange, onRemove }) {
   );
 }
 
-function Cart({ cartItems, setCartItems, loading, onProceedToCheckout, onNavigate }) {
-  const brandName = "AURA";
+function Cart({ cartItems, setCartItems, onProceedToCheckout }) {
 
   const items = cartItems || [];
 
   function handleQuantityChange(id, newQuantity) {
     setCartItems((prevItems) =>
       prevItems.map((item) =>
-        item.id === id ? { ...item, quantity: newQuantity } : item
+        cartKey(item) === id ? { ...item, quantity: newQuantity } : item
       )
     );
   }
 
   function handleRemoveItem(id) {
-    setCartItems((prevItems) => prevItems.filter((item) => item.id !== id));
+    setCartItems((prevItems) => prevItems.filter((item) => cartKey(item) !== id));
   }
 
   const subtotal = items.reduce(
@@ -105,7 +92,6 @@ function Cart({ cartItems, setCartItems, loading, onProceedToCheckout, onNavigat
 
   return (
     <div className="bg-[#F8E5D7] text-[#3D1D24] font-sans-clean flex flex-col min-h-screen antialiased">
-      <Header brandName={brandName} onNavigate={onNavigate} />
 
       <main className="flex-grow py-12 px-4 sm:px-6 lg:px-8">
         <div className="max-w-[1080px] w-full mx-auto">
@@ -122,13 +108,7 @@ function Cart({ cartItems, setCartItems, loading, onProceedToCheckout, onNavigat
             </p>
           </div>
 
-          {loading ? (
-            <div className="bg-[#F4EBE0] rounded-[18px] p-12 text-center border border-[#E6D6C1]">
-              <p className="font-serif-luxury text-[22px] font-bold text-[#3D1D24]">
-                Loading AURA Collection...
-              </p>
-            </div>
-          ) : items.length === 0 ? (
+          {items.length === 0 ? (
             <div className="bg-[#F4EBE0] rounded-[18px] p-12 text-center border border-[#E6D6C1]">
               <h2 className="font-serif-luxury text-[24px] font-bold text-[#3D1D24] mb-2">
                 Your Shopping Bag is Empty
@@ -143,7 +123,7 @@ function Cart({ cartItems, setCartItems, loading, onProceedToCheckout, onNavigat
               <div className="lg:col-span-7 space-y-4">
                 {items.map((item) => (
                   <CartItem
-                    key={item.id}
+                    key={cartKey(item)}
                     item={item}
                     onQuantityChange={handleQuantityChange}
                     onRemove={handleRemoveItem}
@@ -195,7 +175,6 @@ function Cart({ cartItems, setCartItems, loading, onProceedToCheckout, onNavigat
         </div>
       </main>
 
-      <Footer year={2026} brandName={brandName} />
     </div>
   );
 }
