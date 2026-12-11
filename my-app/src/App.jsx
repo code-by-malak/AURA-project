@@ -25,7 +25,7 @@ function App() {
     const paths = {
       home: "/home",
       perfumes: "/perfumes",
-      "perfume-details": "/perfume-details",
+      "perfume-details": `/perfumes/${selectedPerfume?.id || 1}`,
       "gift-sets": "/gift-sets",
       "find-your-scent": "/find-your-scent",
       wishlist: "/wishlist",
@@ -72,7 +72,7 @@ function App() {
         return prevItems.map((item) =>
           item.id === product.id
             ? { ...item, quantity: item.quantity + 1 }
-            : item
+            : item,
         );
       }
       return [...prevItems, { ...product, quantity: 1 }];
@@ -91,7 +91,7 @@ function App() {
 
   function handleSelectPerfume(perfume) {
     setSelectedPerfume(perfume);
-    navigate("/perfume-details");
+    navigate(`/perfumes/${perfume.id}`);
   }
 
   return (
@@ -129,7 +129,7 @@ function App() {
       />
 
       <Route
-        path="/perfume-details"
+        path="/perfumes/:id"
         element={
           <PerfumeDetails
             perfume={selectedPerfume}
