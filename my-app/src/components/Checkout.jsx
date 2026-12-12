@@ -1,9 +1,7 @@
+import { cartKey } from "../products.js";
 import { useState } from "react";
-import Header from "./Header.jsx";
-import Footer from "./Footer.jsx";
 
-function Checkout({ cartItems, onBackToCart, onNavigate }) {
-  const brandName = "AURA";
+function Checkout({ cartItems, onBackToCart, onOrderPlaced }) {
 
   // جلب العطور المختارة من السلة (التي كميتها أكبر من 0) بناءً على بيانات MockAPI
   const items = (cartItems || []).filter((item) => item.quantity > 0);
@@ -20,12 +18,8 @@ function Checkout({ cartItems, onBackToCart, onNavigate }) {
 
   const [deliveryMethod, setDeliveryMethod] = useState("standard");
   const [paymentMethod, setPaymentMethod] = useState("card");
-  const [cardInfo, setCardInfo] = useState({
-    cardNumber: "",
-    expiry: "",
-    cvc: "",
-  });
   const [orderPlaced, setOrderPlaced] = useState(false);
+  const [confirmedTotal, setConfirmedTotal] = useState(0);
 
   // الحسابات الديناميكية بناءً على منتجات MockAPI المختارة وطريقة الشحن
   const subtotal = items.reduce(
@@ -45,22 +39,16 @@ function Checkout({ cartItems, onBackToCart, onNavigate }) {
     }));
   }
 
-  function handleCardChange(event) {
-    const { name, value } = event.target;
-    setCardInfo((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
-  }
-
   function handlePlaceOrder(event) {
     event.preventDefault();
+    if (!items.length) return;
+    setConfirmedTotal(total);
     setOrderPlaced(true);
+    onOrderPlaced();
   }
 
   return (
     <div className="bg-[#F8E5D7] text-[#3D1D24] font-sans-clean flex flex-col min-h-screen antialiased">
-      <Header brandName={brandName} onNavigate={onNavigate} />
 
       <main className="flex-grow py-12 px-4 sm:px-6 lg:px-8">
         <div className="max-w-[1120px] w-full mx-auto">
@@ -84,18 +72,18 @@ function Checkout({ cartItems, onBackToCart, onNavigate }) {
                 ✓
               </div>
               <h2 className="font-serif-luxury text-[28px] font-bold text-[#3D1D24] mb-2">
-                Order Confirmed
+                Demo Order Confirmed
               </h2>
               <p className="text-[13.5px] text-[#6E5D52] mb-6">
                 Thank you,{" "}
                 <span className="font-semibold text-[#3D1D24]">
                   {shippingInfo.fullName || "Valued Client"}
                 </span>
-                . Your AURA fragrances are being prepared at our Flagship Atelier.
+                . This is a demonstration only. No real order or payment was processed.
               </p>
               <p className="text-[15px] font-bold text-[#3D1D24] mb-6">
-                Total Paid:{" "}
-                <span className="text-[#B89549]">₪{total.toFixed(2)}</span>
+                Demo Total:{" "}
+                <span className="text-[#B89549]">₪{confirmedTotal.toFixed(2)}</span>
               </p>
               <button
                 type="button"
@@ -300,57 +288,9 @@ function Checkout({ cartItems, onBackToCart, onNavigate }) {
 
                   {/* تصيير شرطي لحقول البطاقة */}
                   {paymentMethod === "card" ? (
-                    <div className="space-y-4">
-                      <div>
-                        <label className="block text-[10.5px] font-bold tracking-[0.12em] uppercase text-[#3D1D24] mb-1.5">
-                          CARD NUMBER
-                        </label>
-                        <input
-                          type="text"
-                          name="cardNumber"
-                          value={cardInfo.cardNumber}
-                          onChange={handleCardChange}
-                          placeholder="0000 0000 0000 0000"
-                          required
-                          className="w-full bg-[#E6D7C5] border border-[#D4C2AD] rounded-[8px] px-4 py-2.5 text-[13.5px] text-[#3D1D24] placeholder-[#A69585] focus:outline-none focus:border-[#B89549]"
-                        />
-                      </div>
-
-                      <div className="grid grid-cols-2 gap-4">
-                        <div>
-                          <label className="block text-[10.5px] font-bold tracking-[0.12em] uppercase text-[#3D1D24] mb-1.5">
-                            EXPIRY DATE
-                          </label>
-                          <input
-                            type="text"
-                            name="expiry"
-                            value={cardInfo.expiry}
-                            onChange={handleCardChange}
-                            placeholder="MM / YY"
-                            required
-                            className="w-full bg-[#E6D7C5] border border-[#D4C2AD] rounded-[8px] px-4 py-2.5 text-[13.5px] text-[#3D1D24] placeholder-[#A69585] focus:outline-none focus:border-[#B89549]"
-                          />
-                        </div>
-                        <div>
-                          <label className="block text-[10.5px] font-bold tracking-[0.12em] uppercase text-[#3D1D24] mb-1.5">
-                            CVC
-                          </label>
-                          <input
-                            type="text"
-                            name="cvc"
-                            value={cardInfo.cvc}
-                            onChange={handleCardChange}
-                            placeholder="123"
-                            required
-                            className="w-full bg-[#E6D7C5] border border-[#D4C2AD] rounded-[8px] px-4 py-2.5 text-[13.5px] text-[#3D1D24] placeholder-[#A69585] focus:outline-none focus:border-[#B89549]"
-                          />
-                        </div>
-                      </div>
-                    </div>
+                    <p className="text-sm">Demo card payment. Do not enter real card details.</p>
                   ) : (
-                    <p className="text-[13px] text-[#6E5D52] bg-[#E6D7C5]/60 p-4 rounded-[8px] border border-[#D4C2AD]">
-                      Pay in cash upon receiving your sealed AURA fragrance box from our courier.
-                    </p>
+                    <p className="text-sm">Demo cash on delivery. No actual order will be sent.</p>
                   )}
                 </section>
               </div>
@@ -373,7 +313,7 @@ function Checkout({ cartItems, onBackToCart, onNavigate }) {
                   ) : (
                     items.map((item) => (
                       <div
-                        key={item.id}
+                        key={cartKey(item)}
                         className="flex items-center justify-between gap-3.5"
                       >
                         <div className="flex items-center gap-3.5">
@@ -414,7 +354,7 @@ function Checkout({ cartItems, onBackToCart, onNavigate }) {
                     </span>
                   </div>
                   <div className="flex justify-between text-[#D8C7B6]">
-                    <span>Estimated Tax (8%)</span>
+                    <span>Demo Tax (8%)</span>
                     <span className="text-white font-medium">
                       ₪{estimatedTax.toFixed(2)}
                     </span>
@@ -468,7 +408,6 @@ function Checkout({ cartItems, onBackToCart, onNavigate }) {
         </div>
       </main>
 
-      <Footer year={2026} brandName={brandName} />
     </div>
   );
 }
