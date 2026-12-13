@@ -1,8 +1,7 @@
 import { useState } from "react";
-import Header from "./Header.jsx";
-import Footer from "./Footer.jsx";
-import useCounter from "../hooks/useCounter.js";
 import { Link } from "react-router-dom";
+
+
 // QUESTIONS
 const questions = [
   {
@@ -50,7 +49,7 @@ const questions = [
 
 
 // MAIN COMPONENT
-function ScentQuiz() {
+function ScentQuiz({ perfumes = [], loading: catalogLoading, error: catalogError }) {
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [answers, setAnswers] = useState([]);
   const [result, setResult] = useState(null);
@@ -66,19 +65,12 @@ function ScentQuiz() {
 
   // FIND THE BEST PERFUME
  
-async function showResult() {
+function showResult() {
   setLoading(true);
   setError(false);
 
   try {
-    const response = await fetch("https://6b130c62fcefbeb981f3b9f5.mockapi.io/api/v1/perfumes");
-
-    if (!response.ok) {
-      throw new Error("Failed to load perfumes");
-    }
-
-    const perfumes = await response.json();
-
+    if (catalogError || catalogLoading) throw new Error("Catalog unavailable");
     let selectedName = "";
 
     if (answers[0] === 2) {
@@ -150,7 +142,6 @@ async function showResult() {
 
   return (
     <>
-      <Header />
 
       <main className="min-h-[75vh] px-4 py-12 sm:py-16 font-['Cormorant_Garamond'] text-[#3B0D12]">
 
@@ -306,7 +297,7 @@ async function showResult() {
                 </h2>
 
                 <Link
-                  to={`/perfume/${result.id}`}
+                  to={`/perfumes/${result.id}`}
                   className="mx-auto mt-8 block max-w-sm bg-[#F1D3C4] p-5 transition hover:shadow-lg"
                 >
                   <div className="flex h-64 items-center justify-center">
@@ -352,7 +343,6 @@ async function showResult() {
 
       </main>
 
-      <Footer />
     </>
   );
 }
