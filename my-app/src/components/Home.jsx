@@ -9,24 +9,16 @@ function Hero() {
 
       <img
         src="/images/home.png"
-        alt="AURA perfume"
-        className="absolute inset-0 h-full w-full object-cover object-[85%_center] md:object-right"
-      />
-
+        className="absolute inset-0 h-full w-full object-cover object-[85%_center] md:object-right" />
       <div className="absolute inset-0 bg-gradient-to-r from-[#F8E5D7]/85 via-[#F8E5D7]/50 to-transparent md:hidden"></div>
-
       <div className="relative z-10 flex h-full min-h-[400px] sm:min-h-[460px] w-[85%] min-w-[290px] sm:w-[60%] md:w-1/2 flex-col items-start justify-center pl-5 pr-3 sm:pl-12 sm:pr-4 lg:pl-[9%] text-left">
-
         <p className="text-[10px] sm:text-sm tracking-[0.3em] uppercase">
           Discover the world of fragrance
         </p>
-
         <span className="mt-3 block h-px w-14 bg-[#3B0D12]/60"></span>
-
         <h1 className="mt-4 text-5xl sm:text-7xl lg:text-8xl font-medium leading-none">
           AURA
         </h1>
-
         <p className="mt-3 text-xl sm:text-3xl italic">
           A Scent That Becomes You
         </p>
@@ -66,7 +58,7 @@ function PerfumeCard({ perfume, wishlistItems = [], onToggleWishlist, onAddToCar
 
   function addToCart() {
     onAddToCart({ ...perfume, quantity: 1 });
-    showToast(perfume.name + " added to your cart!");
+    showToast(perfume.name + " added to your bag!");
   }
 
   function toggleWishlist() {
