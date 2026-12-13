@@ -1,11 +1,28 @@
+
 import { useState, useEffect } from "react";
-import { Routes, Route, useNavigate, Navigate, useLocation, Link } from "react-router-dom";
+import {
+  Routes,
+  Route,
+  useNavigate,
+  Navigate,
+  useLocation,
+  Link
+} from "react-router-dom";
+
 import { onAuthStateChanged } from "firebase/auth";
-import { auth } from "./firebase";
+import { doc, getDoc, setDoc } from "firebase/firestore";
+import { auth, db } from "./firebase";
+
 import { usePageTitle } from "./hooks/usePageTitle.js";
 import usePerfumes from "./hooks/usePerfumes.js";
 import useGiftset from "./hooks/useGiftset.js";
-import { productKey, cartKey, normalizeProduct, readItems, saveItems } from "./products.js";
+
+import {
+  productKey,
+  cartKey,
+  normalizeProduct
+} from "./products.js";
+
 import Header from "./components/Header.jsx";
 import Footer from "./components/Footer.jsx";
 import Home from "./components/Home.jsx";
@@ -23,9 +40,19 @@ function App() {
   const [user, setUser] = useState(null);
   const [checking, setChecking] = useState(true);
 
+  const [cartItems, setCartItems] = useState([]);
+  const [wishlistItems, setWishlistItems] = useState([]);
+  const [dataUserId, setDataUserId] = useState(null);
+
+  const navigate = useNavigate();
+  const { pathname } = useLocation();
+
+  const userId = user?.uid;
+
+  // متابعة تسجيل الدخول
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (user) => {
-      setUser(user);
+    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
+      setUser(currentUser);
       setChecking(false);
     });
 
@@ -35,27 +62,99 @@ function App() {
   usePageTitle();
 
   const { perfumes, loading, error } = usePerfumes();
-  const { gifts, loading: giftsLoading, error: giftsError } = useGiftset();
-  const [cartItems, setCartItems] = useState(() => readItems("aura-cart-v2"));
-  const [wishlistItems, setWishlistItems] = useState(() => readItems("aura-wishlist-v2"));
-  const navigate = useNavigate();
-  const { pathname } = useLocation();
+  const {
+    gifts,
+    loading: giftsLoading,
+    error: giftsError
+  } = useGiftset();
 
+  // تحميل بيانات المستخدم من Firestore
   useEffect(() => {
-    saveItems("aura-cart-v2", cartItems);
-  }, [cartItems]);
+    let active = true;
 
+    setDataUserId(null);
+
+    if (!userId) {
+      setCartItems([]);
+      setWishlistItems([]);
+      return;
+    }
+
+    async function loadUserData() {
+      try {
+        const userRef = doc(db, "users", userId);
+        const snapshot = await getDoc(userRef);
+
+        if (!active) return;
+
+        const data = snapshot.exists() ? snapshot.data() : {};
+
+        setCartItems(
+          Array.isArray(data.cartItems) ? data.cartItems : []
+        );
+
+        setWishlistItems(
+          Array.isArray(data.wishlistItems) ? data.wishlistItems : []
+        );
+
+        setDataUserId(userId);
+
+      } catch (error) {
+        console.error("Error loading user data:", error);
+
+        if (active) {
+          setCartItems([]);
+          setWishlistItems([]);
+          setDataUserId(userId);
+        }
+      }
+    }
+
+    loadUserData();
+
+    return () => {
+      active = false;
+    };
+  }, [userId]);
+
+  // حفظ بيانات المستخدم في Firestore
   useEffect(() => {
-    saveItems("aura-wishlist-v2", wishlistItems);
-  }, [wishlistItems]);
+    if (!userId || dataUserId !== userId) return;
 
+    async function saveUserData() {
+      try {
+        const userRef = doc(db, "users", userId);
+
+        await setDoc(
+          userRef,
+          {
+            cartItems,
+            wishlistItems
+          },
+          { merge: true }
+        );
+
+      } catch (error) {
+        console.error("Error saving user data:", error);
+      }
+    }
+
+    saveUserData();
+  }, [cartItems, wishlistItems, userId, dataUserId]);
+
+  // الانتقال لأعلى الصفحة
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
 
+  // إضافة منتج للسلة
   function handleAddToCart(product) {
     const normalized = normalizeProduct(product);
-    const quantity = Math.max(1, Math.floor(Number(product.quantity) || 1));
+    const quantity = Math.max(
+      1,
+      Math.floor(Number(product.quantity) || 1)
+    );
+
     const key = cartKey(normalized);
 
     setCartItems(prev =>
@@ -69,6 +168,7 @@ function App() {
     );
   }
 
+  // إضافة أو إزالة منتج من Wishlist
   function handleToggleWishlist(product) {
     const normalized = normalizeProduct(product);
     const key = productKey(normalized);
@@ -80,6 +180,7 @@ function App() {
     );
   }
 
+  // فتح تفاصيل العطر
   function handleSelectPerfume(perfume) {
     navigate(`/perfumes/${perfume.id}`);
   }
@@ -94,7 +195,9 @@ function App() {
     onSelectPerfume: handleSelectPerfume
   };
 
-  if (checking) return <p>Loading...</p>;
+  if (checking) {
+    return <p>Loading...</p>;
+  }
 
   if (!user) {
     return (
@@ -107,19 +210,27 @@ function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#fcf6ee]">
-      <Header key={pathname} />
+      <Header />
 
       <div className="flex-1">
         <Routes>
           <Route path="/" element={<Navigate to="/home" replace />} />
 
+          <Route path="/login" element={<Navigate to="/home" replace />} />
+
           <Route path="/home" element={<Home {...shared} />} />
 
           <Route path="/perfumes" element={<Perfumes {...shared} />} />
 
-          <Route path="/perfumes/:id" element={<PerfumeDetails {...shared} />} />
+          <Route
+            path="/perfumes/:id"
+            element={<PerfumeDetails {...shared} />}
+          />
 
-          <Route path="/perfume-details" element={<Navigate to="/perfumes" replace />} />
+          <Route
+            path="/perfume-details"
+            element={<Navigate to="/perfumes" replace />}
+          />
 
           <Route
             path="/gift-sets"
@@ -133,9 +244,15 @@ function App() {
             }
           />
 
-          <Route path="/find-your-scent" element={<FindYourScent {...shared} />} />
+          <Route
+            path="/find-your-scent"
+            element={<FindYourScent {...shared} />}
+          />
 
-          <Route path="/wishlist" element={<Wishlist {...shared} />} />
+          <Route
+            path="/wishlist"
+            element={<Wishlist {...shared} />}
+          />
 
           <Route
             path="/cart"
@@ -177,4 +294,5 @@ function App() {
     </div>
   );
 }
+
 export default App;
